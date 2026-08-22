@@ -1168,57 +1168,67 @@ function buildFragmentShader(quality) {
 
   vec4 getLighthouse(vec2 fragCoord, vec3 ray) {
     vec2 screenUv = fragCoord / iResolution.xy;
-    vec2 lhPos = vec2(0.72, 0.3943);
+    // Positioned at 85.5% width - perfectly clearing the central slogan text
+    vec2 lhPos = vec2(0.855, 0.3943);
     vec2 deltaPx = (screenUv - lhPos) * iResolution.xy;
     
     float y = deltaPx.y;
     float x = deltaPx.x;
     float alpha = 0.0;
     
-    if (y >= -3.0 && y <= 40.0) {
-      float reefR = 9.0 - y * 0.8;
+    // Slender, poetic distant silhouette
+    if (y >= -2.0 && y <= 28.0) {
+      // Reef foundation rock (-2px to 2px)
+      float reefR = 6.5 - y * 0.6;
       if (y <= 2.0 && abs(x) < reefR) {
         alpha = 1.0;
       }
-      float towerR = mix(4.2, 1.8, clamp((y - 2.0) / 24.0, 0.0, 1.0));
-      if (y > 2.0 && y <= 26.0 && abs(x) < towerR) {
+      // Main tapered masonry tower (2px to 19px)
+      float towerR = mix(2.8, 1.3, clamp((y - 2.0) / 17.0, 0.0, 1.0));
+      if (y > 2.0 && y <= 19.0 && abs(x) < towerR) {
         alpha = 1.0;
       }
-      if (y > 26.0 && y <= 28.0 && abs(x) < 3.2) {
+      // Gallery catwalk (19px to 21px)
+      if (y > 19.0 && y <= 21.0 && abs(x) < 2.2) {
         alpha = 1.0;
       }
-      if (y > 28.0 && y <= 34.0 && abs(x) < 2.0) {
+      // Lantern glass room (21px to 25px)
+      if (y > 21.0 && y <= 25.0 && abs(x) < 1.4) {
         alpha = 1.0;
       }
-      if (y > 34.0 && y <= 40.0) {
-        float domeR = mix(2.0, 0.3, (y - 34.0) / 6.0);
+      // Cupola dome & pinnacle (25px to 28px)
+      if (y > 25.0 && y <= 28.0) {
+        float domeR = mix(1.4, 0.2, (y - 25.0) / 3.0);
         if (abs(x) < domeR) {
           alpha = 1.0;
         }
       }
     }
     
-    vec3 towerColor = mix(vec3(0.22, 0.24, 0.26), vec3(0.015, 0.018, 0.025), u_night);
+    // In day, subtle atmospheric distance haze
+    vec3 towerColor = mix(vec3(0.24, 0.26, 0.28), vec3(0.015, 0.018, 0.025), u_night);
     
-    vec2 lanternPosPx = lhPos * iResolution.xy + vec2(0.0, 31.0);
+    vec2 lanternPosPx = lhPos * iResolution.xy + vec2(0.0, 23.0);
     vec2 toLantern = fragCoord - lanternPosPx;
     float distLantern = length(toLantern);
     
-    float glow = exp(-distLantern * 0.06) * 1.5;
-    float core = smoothstep(3.5, 0.5, distLantern) * 3.2;
+    // Ambient lantern glow
+    float glow = exp(-distLantern * 0.08) * 1.3;
+    float core = smoothstep(2.5, 0.4, distLantern) * 2.8;
     
-    float beamSpeed = u_waveTime * 0.45;
+    // Sweeping rotating beam
+    float beamSpeed = u_waveTime * 0.4;
     float pixelAngle = atan(toLantern.y, toLantern.x);
     float angleDiff = mod(pixelAngle - beamSpeed + 3.14159, 6.28318) - 3.14159;
     
-    float beamCone = pow(max(0.0, cos(angleDiff)), 48.0);
-    float beamConeBack = pow(max(0.0, cos(angleDiff + 3.14159)), 48.0);
-    float totalBeam = (beamCone + beamConeBack * 0.35) * exp(-distLantern * 0.0032);
-    float volumetricBeam = totalBeam * smoothstep(2.0, 15.0, distLantern) * 0.85;
+    float beamCone = pow(max(0.0, cos(angleDiff)), 54.0);
+    float beamConeBack = pow(max(0.0, cos(angleDiff + 3.14159)), 54.0);
+    float totalBeam = (beamCone + beamConeBack * 0.3) * exp(-distLantern * 0.0028);
+    float volumetricBeam = totalBeam * smoothstep(1.5, 12.0, distLantern) * 0.9;
     
     vec3 lampColor = vec3(1.0, 0.88, 0.65);
     vec3 nightBeacon = lampColor * (glow + core + volumetricBeam) * u_night;
-    vec3 dayGlint = vec3(0.95, 0.9, 0.8) * core * 0.3 * (1.0 - u_night);
+    vec3 dayGlint = vec3(0.95, 0.9, 0.8) * core * 0.25 * (1.0 - u_night);
     
     vec3 finalColor = mix(towerColor, lampColor * 2.0, core * u_night);
     return vec4(finalColor * alpha + nightBeacon + dayGlint, alpha);
