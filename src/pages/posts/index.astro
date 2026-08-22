@@ -12,49 +12,49 @@ const posts = [
     date: "Thu, 13 Aug 2026",
     isoDate: "2026-08-13",
     title: "How Compaction Works in Pi",
-    url: "/posts/what-is-a-harness/"
+    url: "/posts/compaction-in-pi/"
   },
   {
     date: "Tue, 04 Aug 2026",
     isoDate: "2026-08-04",
     title: "Pi, Minimal and Performant",
-    url: "/posts/what-is-a-harness/"
+    url: "/posts/pi-autoresearch-and-databricks/"
   },
   {
     date: "Thu, 30 Jul 2026",
     isoDate: "2026-07-30",
     title: "The Session You Cannot Take With You",
-    url: "/posts/what-is-a-harness/"
+    url: "/posts/session-portability/"
   },
   {
     date: "Wed, 22 Jul 2026",
     isoDate: "2026-07-22",
     title: "Prompt Caching In Agents",
-    url: "/posts/what-is-a-harness/"
+    url: "/posts/prompt-caching/"
   },
   {
     date: "Wed, 08 Apr 2026",
     isoDate: "2026-04-08",
     title: "A Reflection on our Announcement Today",
-    url: "/posts/what-is-a-harness/"
+    url: "/posts/announcement-reflection/"
   },
   {
     date: "Wed, 08 Apr 2026",
     isoDate: "2026-04-08",
     title: "Announcing Pi & Lefos",
-    url: "/posts/what-is-a-harness/"
+    url: "/posts/announcing-pi-and-lefos/"
   },
   {
     date: "Thu, 12 Feb 2026",
     isoDate: "2026-02-12",
     title: "The High Ground",
-    url: "/posts/what-is-a-harness/"
+    url: "/posts/the-high-ground/"
   },
   {
     date: "Sun, 18 Jan 2026",
     isoDate: "2026-01-18",
     title: "An Invitation to Begin a Correspondence",
-    url: "/posts/what-is-a-harness/"
+    url: "/posts/invitation/"
   }
 ];
 ---
@@ -69,7 +69,7 @@ const posts = [
           {posts.map((post) => (
             <li>
               <a href={post.url}>
-                <time class="post-date" datetime={post.isoDate}>{post.date}</time>
+                <time class="post-date" datetime={post.isoDate} data-i18n-date>{post.date}</time>
                 <span class="post-name">{post.title}</span>
               </a>
             </li>
