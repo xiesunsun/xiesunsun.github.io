@@ -1166,6 +1166,64 @@ function buildFragmentShader(quality) {
     return vec4(mix(dark, light, gray), 1.0);
   }
 
+  vec4 getLighthouse(vec2 fragCoord, vec3 ray) {
+    vec2 screenUv = fragCoord / iResolution.xy;
+    vec2 lhPos = vec2(0.72, 0.3943);
+    vec2 deltaPx = (screenUv - lhPos) * iResolution.xy;
+    
+    float y = deltaPx.y;
+    float x = deltaPx.x;
+    float alpha = 0.0;
+    
+    if (y >= -3.0 && y <= 40.0) {
+      float reefR = 9.0 - y * 0.8;
+      if (y <= 2.0 && abs(x) < reefR) {
+        alpha = 1.0;
+      }
+      float towerR = mix(4.2, 1.8, clamp((y - 2.0) / 24.0, 0.0, 1.0));
+      if (y > 2.0 && y <= 26.0 && abs(x) < towerR) {
+        alpha = 1.0;
+      }
+      if (y > 26.0 && y <= 28.0 && abs(x) < 3.2) {
+        alpha = 1.0;
+      }
+      if (y > 28.0 && y <= 34.0 && abs(x) < 2.0) {
+        alpha = 1.0;
+      }
+      if (y > 34.0 && y <= 40.0) {
+        float domeR = mix(2.0, 0.3, (y - 34.0) / 6.0);
+        if (abs(x) < domeR) {
+          alpha = 1.0;
+        }
+      }
+    }
+    
+    vec3 towerColor = mix(vec3(0.22, 0.24, 0.26), vec3(0.015, 0.018, 0.025), u_night);
+    
+    vec2 lanternPosPx = lhPos * iResolution.xy + vec2(0.0, 31.0);
+    vec2 toLantern = fragCoord - lanternPosPx;
+    float distLantern = length(toLantern);
+    
+    float glow = exp(-distLantern * 0.06) * 1.5;
+    float core = smoothstep(3.5, 0.5, distLantern) * 3.2;
+    
+    float beamSpeed = u_waveTime * 0.45;
+    float pixelAngle = atan(toLantern.y, toLantern.x);
+    float angleDiff = mod(pixelAngle - beamSpeed + 3.14159, 6.28318) - 3.14159;
+    
+    float beamCone = pow(max(0.0, cos(angleDiff)), 48.0);
+    float beamConeBack = pow(max(0.0, cos(angleDiff + 3.14159)), 48.0);
+    float totalBeam = (beamCone + beamConeBack * 0.35) * exp(-distLantern * 0.0032);
+    float volumetricBeam = totalBeam * smoothstep(2.0, 15.0, distLantern) * 0.85;
+    
+    vec3 lampColor = vec3(1.0, 0.88, 0.65);
+    vec3 nightBeacon = lampColor * (glow + core + volumetricBeam) * u_night;
+    vec3 dayGlint = vec3(0.95, 0.9, 0.8) * core * 0.3 * (1.0 - u_night);
+    
+    vec3 finalColor = mix(towerColor, lampColor * 2.0, core * u_night);
+    return vec4(finalColor * alpha + nightBeacon + dayGlint, alpha);
+  }
+
   void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     vec3 ray = getRay(fragCoord);
     if(ray.y >= 0.0) {
@@ -1242,6 +1300,15 @@ function buildFragmentShader(quality) {
   void main() {
     vec4 sceneColor;
     mainImage(sceneColor, gl_FragCoord.xy);
+    
+    // Composite Distant Horizon Lighthouse
+    vec3 ray = getRay(gl_FragCoord.xy);
+    vec4 lh = getLighthouse(gl_FragCoord.xy, ray);
+    if (lh.a > 0.0) {
+      sceneColor.rgb = mix(sceneColor.rgb, lh.rgb, lh.a);
+    }
+    sceneColor.rgb += lh.rgb * (1.0 - lh.a);
+    
     gl_FragColor = applyFilmGrain(sceneColor.rgb, gl_FragCoord.xy);
   }
 `;
