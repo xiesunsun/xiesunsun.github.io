@@ -4,14 +4,31 @@ import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts');
-  return posts.map(post => ({
+  posts.sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
+
+  return posts.map((post, index) => ({
     params: { slug: post.id },
-    props: { post },
+    props: { 
+      post,
+      prevPost: index < posts.length - 1 ? posts[index + 1] : null,
+      nextPost: index > 0 ? posts[index - 1] : null,
+    },
   }));
 }
 
-const { post } = Astro.props;
-const { Content } = await render(post);
+const { post, prevPost, nextPost } = Astro.props;
+const { Content, headings } = await render(post);
+
+// Filter headings for TOC (h2 and h3)
+const toc = headings.filter(h => h.depth === 2 || h.depth === 3);
+
+// Word count and reading time calculation
+const rawBody = post.body || '';
+const chineseChars = (rawBody.match(/[\u4e00-\u9fa5]/g) || []).length;
+const englishWords = (rawBody.match(/[a-zA-Z0-9_-]+/g) || []).length;
+const totalWords = chineseChars + englishWords;
+const wordCountDisplay = totalWords > 1000 ? `${(totalWords / 1000).toFixed(1)}k 字` : `${totalWords} 字`;
+const readingMinutes = Math.max(1, Math.ceil(totalWords / 350));
 
 function formatDate(d: Date) {
   const options: Intl.DateTimeFormatOptions = { 
@@ -26,55 +43,139 @@ function formatDate(d: Date) {
 
 <BaseLayout title={`${post.data.title} | xie'blog`} description={post.data.excerpt || post.data.title} pageType="corner-logo">
   <main class="content-page page--posts page--post-detail">
-    <article class="content-surface" aria-label={post.data.title}>
-      <h1 class="visually-hidden">{post.data.title}</h1>
-      <div class="updates-scroll-content">
-        <!-- RFC Memo Header -->
-        <div class="email-meta">
-          <p>
-            <span class="email-meta-key">Date:</span>
-            <time class="email-meta-value" datetime={post.data.date.toISOString()}>
-              {formatDate(post.data.date)}
-            </time>
-          </p>
-          <p>
-            <span class="email-meta-key">From:</span>
-            <span class="email-meta-value">sunxie &lt;<a href="mailto:ssunxie@163.com">ssunxie@163.com</a>&gt;</span>
-          </p>
-          <p>
-            <span class="email-meta-key">To:</span>
-            <span class="email-meta-value">Fellow Engineers &amp; Agents</span>
-          </p>
-          <p>
-            <span class="email-meta-key">Subject:</span>
-            <span class="email-meta-value">{post.data.title}</span>
-          </p>
-          {post.data.tags && post.data.tags.length > 0 && (
+    <div class="reading-layout">
+      <!-- Main Content Article Surface -->
+      <article class="content-surface reading-main" aria-label={post.data.title}>
+        <h1 class="visually-hidden">{post.data.title}</h1>
+        <div class="updates-scroll-content">
+          <!-- RFC Email Meta Header -->
+          <div class="email-meta">
             <p>
-              <span class="email-meta-key">Tags:</span>
-              <span class="email-meta-value">
-                {post.data.tags.map((t: string) => (
-                  <a href={`/tags/#${t}`} style="margin-right: 8px; text-decoration: underline; text-decoration-style: dotted;">#{t}</a>
-                ))}
-              </span>
+              <span class="email-meta-key">Date:</span>
+              <time class="email-meta-value" datetime={post.data.date.toISOString()}>
+                {formatDate(post.data.date)}
+              </time>
             </p>
-          )}
-        </div>
+            <p>
+              <span class="email-meta-key">From:</span>
+              <span class="email-meta-value">sunxie &lt;<a href="mailto:ssunxie@163.com">ssunxie@163.com</a>&gt;</span>
+            </p>
+            <p>
+              <span class="email-meta-key">To:</span>
+              <span class="email-meta-value">Fellow Engineers &amp; Agents</span>
+            </p>
+            <p>
+              <span class="email-meta-key">Subject:</span>
+              <span class="email-meta-value" style="font-weight: 600;">{post.data.title}</span>
+            </p>
+            <p>
+              <span class="email-meta-key">Stats:</span>
+              <span class="email-meta-value">{wordCountDisplay} · 约 {readingMinutes} 分钟阅读</span>
+            </p>
+            {post.data.tags && post.data.tags.length > 0 && (
+              <p>
+                <span class="email-meta-key">Tags:</span>
+                <span class="email-meta-value">
+                  {post.data.tags.map((t: string) => (
+                    <a href={`/tags/#${t}`} style="margin-right: 8px; text-decoration: underline; text-decoration-style: dotted;">#{t}</a>
+                  ))}
+                </span>
+              </p>
+            )}
+          </div>
 
-        <!-- Letter Body with Prose Styling -->
-        <div class="letter-body prose" style="font-family: var(--serif-font); font-size: var(--text-reading); line-height: var(--leading-body);">
-          <Content />
-        </div>
+          <!-- Main Article Body -->
+          <div class="letter-body">
+            <Content />
+          </div>
 
-        <div style="margin-top: 48px; padding-top: 16px; border-top: 1px dashed rgba(128,128,128,0.3); font-family: var(--mono-font); font-size: var(--text-ui); display: flex; justify-content: space-between;">
-          <a href="/posts/" style="text-decoration: underline; text-decoration-style: dotted;">
-            &lt; BACK TO ESSAYS
-          </a>
-          <a href="#canvas" style="text-decoration: underline; text-decoration-style: dotted;">
-            ^ TOP
-          </a>
+          <!-- Post Epilogue with Author Signoff & Navigation -->
+          <footer class="post-epilogue">
+            <p class="author-signature">
+              — 写字的人，在灯下 · sunxie
+            </p>
+
+            <!-- Previous / Next Post Grid -->
+            <div class="post-nav-grid">
+              {prevPost ? (
+                <a class="post-nav-card" href={`/posts/${prevPost.id}/`}>
+                  <div class="post-nav-dir">&lt; PREVIOUS ({formatDate(prevPost.data.date)})</div>
+                  <div class="post-nav-title">{prevPost.data.title}</div>
+                </a>
+              ) : (
+                <div class="post-nav-card" style="opacity: 0.4;">
+                  <div class="post-nav-dir">&lt; PREVIOUS</div>
+                  <div class="post-nav-title">已是最早一篇文章</div>
+                </div>
+              )}
+
+              {nextPost ? (
+                <a class="post-nav-card" href={`/posts/${nextPost.id}/`} style="text-align: right;">
+                  <div class="post-nav-dir">NEXT ({formatDate(nextPost.data.date)}) &gt;</div>
+                  <div class="post-nav-title">{nextPost.data.title}</div>
+                </a>
+              ) : (
+                <div class="post-nav-card" style="opacity: 0.4; text-align: right;">
+                  <div class="post-nav-dir">NEXT &gt;</div>
+                  <div class="post-nav-title">已是最新一篇文章</div>
+                </div>
+              )}
+            </div>
+
+            <!-- Footer Actions -->
+            <div class="post-footer-actions">
+              <a href="/posts/" style="text-decoration: underline; text-decoration-style: dotted;">
+                &lt; ALL ESSAYS
+              </a>
+              <a href="#reading-progress" style="text-decoration: underline; text-decoration-style: dotted;">
+                ^ TOP
+              </a>
+            </div>
+          </footer>
         </div>
-      </div>
-    </article>
+      </article>
+
+      <!-- Desktop Floating Sticky TOC -->
+      {toc.length > 0 && (
+        <aside class="reading-aside" aria-label="文章目录">
+          <div class="toc-heading">// CONTENTS</div>
+          <ul class="toc-list">
+            {toc.map((h) => (
+              <li class={`toc-item toc-item--depth-${h.depth}`}>
+                <a class="toc-link" href={`#${h.slug}`}>
+                  {h.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      )}
+    </div>
+
+    <!-- Mobile Floating TOC Pill Button & Drawer -->
+    {toc.length > 0 && (
+      <>
+        <button id="mobile-toc-toggle" class="mobile-toc-toggle-btn" type="button" aria-label="查看目录">
+          <span>✶</span>
+          <span>CONTENTS</span>
+        </button>
+
+        <div id="mobile-toc-drawer" class="mobile-toc-drawer" aria-label="移动端目录抽屉">
+          <div class="mobile-toc-header">
+            <span>// TABLE OF CONTENTS</span>
+            <button id="mobile-toc-close" class="mobile-toc-close-btn" type="button">[ CLOSE X ]</button>
+          </div>
+          <ul class="toc-list">
+            {toc.map((h) => (
+              <li class={`toc-item toc-item--depth-${h.depth}`} style="margin-bottom: 8px;">
+                <a class="toc-link mobile-toc-link" href={`#${h.slug}`}>
+                  {h.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </>
+    )}
   </main>
 </BaseLayout>

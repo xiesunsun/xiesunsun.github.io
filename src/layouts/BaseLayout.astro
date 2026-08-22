@@ -43,6 +43,7 @@ const {
 
   <link rel="stylesheet" href="/static/styles.css">
   <link rel="stylesheet" href="/static/prose.css">
+  <link rel="stylesheet" href="/static/reading.css">
   <link rel="preload" href="/static/paper.png" as="image">
   <link rel="preload" href="/static/paper-dark.png" as="image">
 
@@ -52,6 +53,9 @@ const {
   <link rel="alternate" type="text/plain" title="LLMs overview" href="/llms.txt">
 </head>
 <body hx-boost="true" hx-ext="head-support" hx-select="div.page" hx-target="div.page" hx-swap="outerHTML swap:220ms" class={skipIntro ? "skip-intro" : ""}>
+  <!-- Top Reading Progress Bar -->
+  <div id="reading-progress" aria-hidden="true"></div>
+
   <!-- SVG Filter for Dynamic Day/Night Logo Coloration -->
   <svg class="svg-definitions" width="0" height="0" aria-hidden="true" focusable="false">
     <defs>
@@ -114,5 +118,6 @@ const {
   <script src="/static/purify.min.js" is:inline></script>
   <script src="/static/i18n.js" is:inline></script>
   <script src="/static/script.js" is:inline></script>
+  <script src="/static/reading-enhancements.js" is:inline></script>
 </body>
 </html>
