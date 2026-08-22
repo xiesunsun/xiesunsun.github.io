@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const posts = [
+  {
+    date: "Thu, 20 Aug 2026",
+    isoDate: "2026-08-20",
+    title: "What is a Harness?",
+    url: "/posts/what-is-a-harness/"
+  },
+  {
+    date: "Thu, 13 Aug 2026",
+    isoDate: "2026-08-13",
+    title: "How Compaction Works in Pi",
+    url: "/posts/what-is-a-harness/"
+  },
+  {
+    date: "Tue, 04 Aug 2026",
+    isoDate: "2026-08-04",
+    title: "Pi, Minimal and Performant",
+    url: "/posts/what-is-a-harness/"
+  },
+  {
+    date: "Thu, 30 Jul 2026",
+    isoDate: "2026-07-30",
+    title: "The Session You Cannot Take With You",
+    url: "/posts/what-is-a-harness/"
+  },
+  {
+    date: "Wed, 22 Jul 2026",
+    isoDate: "2026-07-22",
+    title: "Prompt Caching In Agents",
+    url: "/posts/what-is-a-harness/"
+  },
+  {
+    date: "Wed, 08 Apr 2026",
+    isoDate: "2026-04-08",
+    title: "A Reflection on our Announcement Today",
+    url: "/posts/what-is-a-harness/"
+  },
+  {
+    date: "Wed, 08 Apr 2026",
+    isoDate: "2026-04-08",
+    title: "Announcing Pi & Lefos",
+    url: "/posts/what-is-a-harness/"
+  },
+  {
+    date: "Thu, 12 Feb 2026",
+    isoDate: "2026-02-12",
+    title: "The High Ground",
+    url: "/posts/what-is-a-harness/"
+  },
+  {
+    date: "Sun, 18 Jan 2026",
+    isoDate: "2026-01-18",
+    title: "An Invitation to Begin a Correspondence",
+    url: "/posts/what-is-a-harness/"
+  }
+];
+---
+
+<BaseLayout title="Posts | Pi Dev" pageType="corner-logo">
+  <main class="content-page page--posts">
+    <article class="content-surface" aria-label="Pi Dev posts">
+      <div class="letter-body">
+        <h1 class="visually-hidden">Posts</h1>
+        
+        <ul class="posts-list">
+          {posts.map((post) => (
+            <li>
+              <a href={post.url}>
+                <time class="post-date" datetime={post.isoDate}>{post.date}</time>
+                <span class="post-name">{post.title}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <div style="margin-top: 36px;">
+          <a href="/join/" style="font-family: var(--mono-font); font-size: var(--text-ui); text-decoration: underline; text-decoration-style: dotted; letter-spacing: 0.05em; font-weight: bold;">
+            HEAR FROM US
+          </a>
+        </div>
+      </div>
+    </article>
+  </main>
+</BaseLayout>

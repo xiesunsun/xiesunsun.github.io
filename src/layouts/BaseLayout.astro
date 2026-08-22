@@ -1,0 +1,109 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+  pageType?: 'home' | 'corner-logo' | '404';
+  skipIntro?: boolean;
+}
+
+const {
+  title = "Welcome | Pi Dev",
+  description = "Crafting software and open protocols to strengthen human agency, bridge division, and cultivate lasting joy.",
+  pageType = "corner-logo",
+  skipIntro = false,
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pi Dev">
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:image" content="/static/favicon/square.svg">
+
+  <!-- Preload Core Fonts & Textures -->
+  <link rel="preload" href="/static/fonts/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/PlantinNowVariable-Upright.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/PlantinNowVariable-Italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/fonts/departure-mono.css">
+  <link rel="stylesheet" href="/static/fonts/plantin-mt-pro.css">
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="preload" href="/static/paper.png" as="image">
+  <link rel="preload" href="/static/paper-dark.png" as="image">
+
+  <link rel="icon" type="image/svg+xml" href="/static/favicon/square.svg">
+  <link rel="icon" type="image/x-icon" href="/static/favicon/favicon.ico">
+</head>
+<body hx-boost="true" hx-ext="head-support" hx-select="div.page" hx-target="div.page" hx-swap="outerHTML swap:220ms" class={skipIntro ? "skip-intro" : ""}>
+  <!-- SVG Filter for Dynamic Day/Night Logo Coloration -->
+  <svg class="svg-definitions" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="logo-day-color" color-interpolation-filters="sRGB">
+        <feFlood flood-color="var(--color-text-day)" result="day-color"></feFlood>
+        <feComposite in="day-color" in2="SourceAlpha" operator="in"></feComposite>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- WebGL Background Canvas -->
+  <canvas id="canvas"></canvas>
+
+  <!-- Shared Site Frame -->
+  <div class="site-frame">
+    <header class="site-header">
+      <a href="/" class="center-logo" dir="ltr" aria-label="Home">
+        <img class="main-logo" id="logo" src="/static/earendil-emblem.svg" alt="Pi Dev Emblem">
+      </a>
+
+      <nav class="top-nav" dir="ltr" data-site-menu aria-label="Primary navigation">
+        <div class="menu-trigger">
+          <button class="menu-trigger-toggle" type="button" aria-expanded="false" aria-controls="site-menu-links" aria-label="Open menu">
+            <span class="menu-label">MENU</span>
+          </button>
+        </div>
+        <div class="menu-links" id="site-menu-links" hidden>
+          <div class="menu-link-group">
+            <a class="nav-link" href="/purpose/">Purpose</a>
+            <a class="nav-link" href="/values/">Values</a>
+            <a class="nav-link" href="/join/">Join Us</a>
+            <a class="nav-link" href="/posts/">Posts</a>
+          </div>
+          <div class="menu-link-group menu-link-group--external" role="group" aria-label="External links">
+            <a class="nav-link" href="https://pi.dev" target="_blank" rel="noopener noreferrer">Pi</a>
+            <a class="nav-link" href="https://lefos.com" target="_blank" rel="noopener noreferrer">Lefos</a>
+            <a class="nav-link" href="https://github.com/Hoodouni/Pi-dev-blog" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Page Content Container -->
+    <div class="page" hx-history-elt data-page-type={pageType}>
+      <slot />
+    </div>
+
+    <!-- Bottom Controls & Footer Bar -->
+    <footer id="site-footer" class="site-footer-bar">
+      <span class="footer-copy">PI DEV INC.</span>
+      <div class="bottom-controls">
+        <span class="lang-label" style="margin-right: 14px; opacity: 0.85; font-family: var(--mono-font); font-size: var(--text-ui);">EN</span>
+        <button id="theme-toggle" type="button" aria-label="Toggle color theme"><span class="value">AUTO</span></button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Runtime Client Scripts -->
+  <script src="/static/htmx-bundle.min.js" is:inline></script>
+  <script src="/static/purify.min.js" is:inline></script>
+  <script src="/static/i18n.js" is:inline></script>
+  <script src="/static/script.js" is:inline></script>
+</body>
+</html>
