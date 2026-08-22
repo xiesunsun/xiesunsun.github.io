@@ -1,84 +1,50 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
 
-const posts = [
-  {
-    date: "Thu, 20 Aug 2026",
-    isoDate: "2026-08-20",
-    title: "What is a Harness?",
-    url: "/posts/what-is-a-harness/"
-  },
-  {
-    date: "Thu, 13 Aug 2026",
-    isoDate: "2026-08-13",
-    title: "How Compaction Works in Pi",
-    url: "/posts/compaction-in-pi/"
-  },
-  {
-    date: "Tue, 04 Aug 2026",
-    isoDate: "2026-08-04",
-    title: "Pi, Minimal and Performant",
-    url: "/posts/pi-autoresearch-and-databricks/"
-  },
-  {
-    date: "Thu, 30 Jul 2026",
-    isoDate: "2026-07-30",
-    title: "The Session You Cannot Take With You",
-    url: "/posts/session-portability/"
-  },
-  {
-    date: "Wed, 22 Jul 2026",
-    isoDate: "2026-07-22",
-    title: "Prompt Caching In Agents",
-    url: "/posts/prompt-caching/"
-  },
-  {
-    date: "Wed, 08 Apr 2026",
-    isoDate: "2026-04-08",
-    title: "A Reflection on our Announcement Today",
-    url: "/posts/announcement-reflection/"
-  },
-  {
-    date: "Wed, 08 Apr 2026",
-    isoDate: "2026-04-08",
-    title: "Announcing Pi & Lefos",
-    url: "/posts/announcing-pi-and-lefos/"
-  },
-  {
-    date: "Thu, 12 Feb 2026",
-    isoDate: "2026-02-12",
-    title: "The High Ground",
-    url: "/posts/the-high-ground/"
-  },
-  {
-    date: "Sun, 18 Jan 2026",
-    isoDate: "2026-01-18",
-    title: "An Invitation to Begin a Correspondence",
-    url: "/posts/invitation/"
-  }
-];
+const posts = await getCollection('posts');
+posts.sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
+
+function formatDate(d: Date) {
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
 ---
 
-<BaseLayout title="Posts | Pi Dev" pageType="corner-logo">
+<BaseLayout title="文章归档 | xie'blog" pageType="corner-logo">
   <main class="content-page page--posts">
-    <article class="content-surface" aria-label="Pi Dev posts">
+    <article class="content-surface" aria-label="sunxie's technical essays">
       <div class="letter-body">
-        <h1 class="visually-hidden">Posts</h1>
+        <h1 class="visually-hidden">文章归档</h1>
         
+        <p style="font-family: var(--mono-font); font-size: var(--text-ui); opacity: 0.85; margin-bottom: 20px; letter-spacing: 0.05em;">
+          // ESSAYS & RESEARCH NOTES ({posts.length})
+        </p>
+
         <ul class="posts-list">
           {posts.map((post) => (
             <li>
-              <a href={post.url}>
-                <time class="post-date" datetime={post.isoDate} data-i18n-date>{post.date}</time>
-                <span class="post-name">{post.title}</span>
+              <a href={`/posts/${post.id}/`}>
+                <time class="post-date" datetime={post.data.date.toISOString()} data-i18n-date>
+                  {formatDate(post.data.date)}
+                </time>
+                <span class="post-name">{post.data.title}</span>
               </a>
             </li>
           ))}
         </ul>
 
-        <div style="margin-top: 36px;">
-          <a href="/join/" style="font-family: var(--mono-font); font-size: var(--text-ui); text-decoration: underline; text-decoration-style: dotted; letter-spacing: 0.05em; font-weight: bold;">
-            HEAR FROM US
+        <div style="margin-top: 36px; display: flex; gap: 20px; font-family: var(--mono-font); font-size: var(--text-ui);">
+          <a href="/categories/" style="text-decoration: underline; text-decoration-style: dotted;">
+            [ CATEGORIES ]
+          </a>
+          <a href="/tags/" style="text-decoration: underline; text-decoration-style: dotted;">
+            [ TAGS ]
+          </a>
+          <a href="/posts/feed.atom" style="text-decoration: underline; text-decoration-style: dotted;">
+            [ RSS/ATOM ]
           </a>
         </div>
       </div>

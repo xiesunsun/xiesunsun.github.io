@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const posts = await getCollection('posts');
+const categoryMap = new Map<string, typeof posts>();
+
+for (const post of posts) {
+  const cats = post.data.categories && post.data.categories.length > 0 ? post.data.categories : ['General'];
+  for (const cat of cats) {
+    if (!categoryMap.has(cat)) categoryMap.set(cat, []);
+    categoryMap.get(cat)!.push(post);
+  }
+}
+
+const categories = Array.from(categoryMap.entries()).sort((a, b) => a[0].localeCompare(b[0]));
+---
+
+<BaseLayout title="分类归档 | xie'blog" pageType="corner-logo">
+  <main class="content-page page--values">
+    <article class="content-surface" aria-label="文章分类归档">
+      <div class="letter-body">
+        <h1 class="visually-hidden">分类归档</h1>
+
+        <p class="section-heading"><em><strong>// CATEGORIES</strong></em></p>
+
+        <div class="disclosures-group">
+          {categories.map(([category, catPosts]) => (
+            <details class="disclosure" open>
+              <summary class="disclosure-summary">
+                <em><span class="disclosure-title">{category} ({catPosts.length})</span></em>
+              </summary>
+              <ul class="icon-list icon-list--star">
+                {catPosts.map((post) => (
+                  <li>
+                    <a href={`/posts/${post.id}/`} style="text-decoration: underline; text-decoration-style: dotted;">
+                      {post.data.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ))}
+        </div>
+
+        <div style="margin-top: 36px; font-family: var(--mono-font); font-size: var(--text-ui);">
+          <a href="/posts/" style="text-decoration: underline; text-decoration-style: dotted;">
+            &lt; ALL ESSAYS
+          </a>
+        </div>
+      </div>
+    </article>
+  </main>
+</BaseLayout>

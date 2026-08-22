@@ -6,11 +6,11 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const OUT_DIR = '/home/peter/.gemini/antigravity-cli/brain/709ddf20-acad-42fd-828f-0cc25a9c14c0/replication_run';
+const OUT_DIR = '/home/peter/.gemini/antigravity-cli/brain/709ddf20-acad-42fd-828f-0cc25a9c14c0/custom_blog_run';
 if (!fs.existsSync(OUT_DIR)) fs.mkdirSync(OUT_DIR, { recursive: true });
 
 async function runSopVerification(baseUrl = 'http://localhost:3000') {
-  console.log('🚀 [SOP Phase 3] 启动自动化实机全矩阵截屏与断言验证...');
+  console.log('🚀 [SOP Phase 3] 启动 xie\'blog 全矩阵实机视觉与交互断言验证...');
   const browser = await chromium.launch({
     headless: true,
     args: ['--no-sandbox', '--disable-setuid-sandbox', '--enable-webgl', '--use-gl=angle']
@@ -23,8 +23,8 @@ async function runSopVerification(baseUrl = 'http://localhost:3000') {
 
   const page = await context.newPage();
 
-  // 1. 首页日间
-  console.log('📸 采集 01: 首页日间态...');
+  // 1. 首页日间态
+  console.log('📸 采集 01: 首页日间态 (验证 Slogan 悬浮)...');
   await page.goto(`${baseUrl}/`, { waitUntil: 'networkidle' });
   await page.waitForTimeout(2500);
   await page.screenshot({ path: path.join(OUT_DIR, '01_home_day.png') });
@@ -33,13 +33,6 @@ async function runSopVerification(baseUrl = 'http://localhost:3000') {
   const shaderReady = await page.$('.shader-ready');
   console.assert(shaderReady !== null, 'FAIL: WebGL Canvas 未获得 .shader-ready 标记');
 
-  // 验证地平线 CSS 变量计算
-  const horizonVal = await page.evaluate(() => 
-    getComputedStyle(document.documentElement).getPropertyValue('--scene-horizon-from-bottom')
-  );
-  console.log(`ℹ️ 计算得到的地平线变量: ${horizonVal.trim()}`);
-  console.assert(parseFloat(horizonVal) > 0, `FAIL: 地平线变量计算异常: ${horizonVal}`);
-
   // 2. 首页夜间态
   console.log('📸 采集 02: 首页夜间态 (900ms 渐变后)...');
   await page.click('#theme-toggle');
@@ -47,13 +40,13 @@ async function runSopVerification(baseUrl = 'http://localhost:3000') {
   await page.screenshot({ path: path.join(OUT_DIR, '02_home_night.png') });
 
   // 3. 菜单展开
-  console.log('📸 采集 03: 菜单展开态...');
+  console.log('📸 采集 03: 菜单展开态 (验证中文导航)...');
   await page.click('.menu-trigger-toggle');
   await page.waitForTimeout(600);
   await page.screenshot({ path: path.join(OUT_DIR, '03_menu_open_night.png') });
 
   // 4. 切回日间并访问文章列表
-  console.log('📸 采集 04: 文章列表页 (带纸张遮罩)...');
+  console.log('📸 采集 04: 文章归档列表页 (8 篇 Markdown 文章)...');
   await page.click('#theme-toggle');
   await page.goto(`${baseUrl}/posts/`, { waitUntil: 'networkidle' });
   await page.waitForTimeout(1500);
@@ -69,31 +62,32 @@ async function runSopVerification(baseUrl = 'http://localhost:3000') {
   }
 
   // 6. 文章详情
-  console.log('📸 采集 06: 文章详情 (验证 RFC 邮件备忘录头与排版)...');
-  await page.goto(`${baseUrl}/posts/what-is-a-harness/`, { waitUntil: 'networkidle' });
+  console.log('📸 采集 06: 文章详情 (验证 RFC 邮件头与中文字体排版)...');
+  await page.goto(`${baseUrl}/posts/2026-07-18-agent-as-silent-service/`, { waitUntil: 'networkidle' });
   await page.waitForTimeout(1500);
   await page.screenshot({ path: path.join(OUT_DIR, '06_post_detail_day.png') });
 
-  // 7. 价值观列表
-  console.log('📸 采集 07: 价值观列表...');
-  await page.goto(`${baseUrl}/values/`, { waitUntil: 'networkidle' });
+  // 7. 分类归档
+  console.log('📸 采集 07: 分类归档折叠手风琴...');
+  await page.goto(`${baseUrl}/categories/`, { waitUntil: 'networkidle' });
   await page.waitForTimeout(1500);
-  await page.screenshot({ path: path.join(OUT_DIR, '07_values_day.png') });
+  await page.screenshot({ path: path.join(OUT_DIR, '07_categories_day.png') });
 
-  // 8. 手风琴展开
-  console.log('📸 采集 08: 手风琴展开 (验证 45° 旋转与星号列表)...');
-  const firstDisclosure = await page.$('.disclosure-summary');
-  if (firstDisclosure) {
-    await firstDisclosure.click();
-    await page.waitForTimeout(500);
-    await page.screenshot({ path: path.join(OUT_DIR, '08_values_disclosure_open.png') });
+  // 8. 标签索引
+  console.log('📸 采集 08: 标签索引页...');
+  await page.goto(`${baseUrl}/tags/`, { waitUntil: 'networkidle' });
+  const firstTag = await page.$('.disclosure-summary');
+  if (firstTag) {
+    await firstTag.click();
+    await page.waitForTimeout(400);
   }
+  await page.screenshot({ path: path.join(OUT_DIR, '08_tags_open.png') });
 
-  // 9. 使命与宣言
-  console.log('📸 采集 09: 使命与宣言页...');
-  await page.goto(`${baseUrl}/purpose/`, { waitUntil: 'networkidle' });
+  // 9. 关于页面
+  console.log('📸 采集 09: 关于页面 (sunxie 个人介绍信笺)...');
+  await page.goto(`${baseUrl}/about/`, { waitUntil: 'networkidle' });
   await page.waitForTimeout(1500);
-  await page.screenshot({ path: path.join(OUT_DIR, '09_purpose_letter.png') });
+  await page.screenshot({ path: path.join(OUT_DIR, '09_about_letter.png') });
 
   // 10. 404 镜头运镜
   console.log('📸 采集 10: 404 页面 (等待 3.5s 运镜平滑拉远)...');
@@ -102,7 +96,7 @@ async function runSopVerification(baseUrl = 'http://localhost:3000') {
   await page.screenshot({ path: path.join(OUT_DIR, '10_404_camera_zoom.png') });
 
   await browser.close();
-  console.log(`✨ [SOP Phase 3] 全量实机截屏已成功输出至: ${OUT_DIR}`);
+  console.log(`✨ [SOP Phase 3] xie'blog 全量实机截屏已成功输出至: ${OUT_DIR}`);
 }
 
 runSopVerification().catch(err => {

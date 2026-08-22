@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  return posts.map(post => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+function formatDate(d: Date) {
+  const options: Intl.DateTimeFormatOptions = { 
+    weekday: 'short', 
+    year: 'numeric', 
+    month: 'short', 
+    day: 'numeric' 
+  };
+  return d.toLocaleDateString('en-US', options);
+}
+---
+
+<BaseLayout title={`${post.data.title} | xie'blog`} description={post.data.excerpt || post.data.title} pageType="corner-logo">
+  <main class="content-page page--posts page--post-detail">
+    <article class="content-surface" aria-label={post.data.title}>
+      <h1 class="visually-hidden">{post.data.title}</h1>
+      <div class="updates-scroll-content">
+        <!-- RFC Memo Header -->
+        <div class="email-meta">
+          <p>
+            <span class="email-meta-key">Date:</span>
+            <time class="email-meta-value" datetime={post.data.date.toISOString()}>
+              {formatDate(post.data.date)}
+            </time>
+          </p>
+          <p>
+            <span class="email-meta-key">From:</span>
+            <span class="email-meta-value">sunxie &lt;<a href="mailto:ssunxie@163.com">ssunxie@163.com</a>&gt;</span>
+          </p>
+          <p>
+            <span class="email-meta-key">To:</span>
+            <span class="email-meta-value">Fellow Engineers &amp; Agents</span>
+          </p>
+          <p>
+            <span class="email-meta-key">Subject:</span>
+            <span class="email-meta-value">{post.data.title}</span>
+          </p>
+          {post.data.tags && post.data.tags.length > 0 && (
+            <p>
+              <span class="email-meta-key">Tags:</span>
+              <span class="email-meta-value">
+                {post.data.tags.map((t: string) => (
+                  <a href={`/tags/#${t}`} style="margin-right: 8px; text-decoration: underline; text-decoration-style: dotted;">#{t}</a>
+                ))}
+              </span>
+            </p>
+          )}
+        </div>
+
+        <!-- Letter Body with Prose Styling -->
+        <div class="letter-body prose" style="font-family: var(--serif-font); font-size: var(--text-reading); line-height: var(--leading-body);">
+          <Content />
+        </div>
+
+        <div style="margin-top: 48px; padding-top: 16px; border-top: 1px dashed rgba(128,128,128,0.3); font-family: var(--mono-font); font-size: var(--text-ui); display: flex; justify-content: space-between;">
+          <a href="/posts/" style="text-decoration: underline; text-decoration-style: dotted;">
+            &lt; BACK TO ESSAYS
+          </a>
+          <a href="#canvas" style="text-decoration: underline; text-decoration-style: dotted;">
+            ^ TOP
+          </a>
+        </div>
+      </div>
+    </article>
+  </main>
+</BaseLayout>

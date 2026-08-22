@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const posts = await getCollection('posts');
+const tagMap = new Map<string, typeof posts>();
+
+for (const post of posts) {
+  const tags = post.data.tags || [];
+  for (const tag of tags) {
+    if (!tagMap.has(tag)) tagMap.set(tag, []);
+    tagMap.get(tag)!.push(post);
+  }
+}
+
+const tagList = Array.from(tagMap.entries()).sort((a, b) => b[1].length - a[1].length);
+---
+
+<BaseLayout title="标签索引 | xie'blog" pageType="corner-logo">
+  <main class="content-page page--values">
+    <article class="content-surface" aria-label="文章标签索引">
+      <div class="letter-body">
+        <h1 class="visually-hidden">标签索引</h1>
+
+        <p class="section-heading"><em><strong>// TAGS INDEX</strong></em></p>
+
+        <div class="disclosures-group">
+          {tagList.map(([tag, tagPosts]) => (
+            <details class="disclosure" id={tag}>
+              <summary class="disclosure-summary">
+                <em><span class="disclosure-title">#{tag} ({tagPosts.length})</span></em>
+              </summary>
+              <ul class="icon-list icon-list--star">
+                {tagPosts.map((post) => (
+                  <li>
+                    <a href={`/posts/${post.id}/`} style="text-decoration: underline; text-decoration-style: dotted;">
+                      {post.data.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ))}
+        </div>
+
+        <div style="margin-top: 36px; font-family: var(--mono-font); font-size: var(--text-ui);">
+          <a href="/posts/" style="text-decoration: underline; text-decoration-style: dotted;">
+            &lt; ALL ESSAYS
+          </a>
+        </div>
+      </div>
+    </article>
+  </main>
+</BaseLayout>

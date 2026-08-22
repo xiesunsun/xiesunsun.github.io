@@ -7,15 +7,15 @@ interface Props {
 }
 
 const {
-  title = "Welcome | Pi Dev",
-  description = "Crafting software and open protocols to strengthen human agency, bridge division, and cultivate lasting joy.",
+  title = "xie'blog",
+  description = "写字的人，在灯下。探索 AI Agent、Context Engineering 与代码工程的演进边界。",
   pageType = "corner-logo",
   skipIntro = false,
 } = Astro.props;
 ---
 
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="zh-CN" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -24,7 +24,7 @@ const {
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Pi Dev">
+  <meta property="og:site_name" content="xie'blog">
   <meta property="og:title" content={title}>
   <meta property="og:description" content={description}>
   <meta property="og:image" content="/static/favicon/square.svg">
@@ -35,12 +35,21 @@ const {
   <link rel="preload" href="/static/fonts/PlantinNowVariable-Italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/static/fonts/departure-mono.css">
   <link rel="stylesheet" href="/static/fonts/plantin-mt-pro.css">
+  
+  <!-- Noto Serif SC for Elegant Chinese Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/prose.css">
   <link rel="preload" href="/static/paper.png" as="image">
   <link rel="preload" href="/static/paper-dark.png" as="image">
 
   <link rel="icon" type="image/svg+xml" href="/static/favicon/square.svg">
   <link rel="icon" type="image/x-icon" href="/static/favicon/favicon.ico">
+  <link rel="alternate" type="application/atom+xml" title="xie'blog Feed" href="/posts/feed.atom">
+  <link rel="alternate" type="text/plain" title="LLMs overview" href="/llms.txt">
 </head>
 <body hx-boost="true" hx-ext="head-support" hx-select="div.page" hx-target="div.page" hx-swap="outerHTML swap:220ms" class={skipIntro ? "skip-intro" : ""}>
   <!-- SVG Filter for Dynamic Day/Night Logo Coloration -->
@@ -60,7 +69,7 @@ const {
   <div class="site-frame">
     <header class="site-header">
       <a href="/" class="center-logo" dir="ltr" aria-label="Home">
-        <img class="main-logo" id="logo" src="/static/earendil-emblem.svg" alt="Pi Dev Emblem">
+        <img class="main-logo" id="logo" src="/static/earendil-emblem.svg" alt="xie'blog Emblem">
       </a>
 
       <nav class="top-nav" dir="ltr" data-site-menu aria-label="Primary navigation">
@@ -71,15 +80,15 @@ const {
         </div>
         <div class="menu-links" id="site-menu-links" hidden>
           <div class="menu-link-group">
-            <a class="nav-link" href="/purpose/">Purpose</a>
-            <a class="nav-link" href="/values/">Values</a>
-            <a class="nav-link" href="/join/">Join Us</a>
-            <a class="nav-link" href="/posts/">Posts</a>
+            <a class="nav-link" href="/posts/">POSTS</a>
+            <a class="nav-link" href="/categories/">CATEGORIES</a>
+            <a class="nav-link" href="/tags/">TAGS</a>
+            <a class="nav-link" href="/about/">ABOUT</a>
           </div>
           <div class="menu-link-group menu-link-group--external" role="group" aria-label="External links">
-            <a class="nav-link" href="https://pi.dev" target="_blank" rel="noopener noreferrer">Pi</a>
-            <a class="nav-link" href="https://lefos.com" target="_blank" rel="noopener noreferrer">Lefos</a>
-            <a class="nav-link" href="https://github.com/Hoodouni/Pi-dev-blog" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="nav-link" href="https://github.com/xiesunsun" target="_blank" rel="noopener noreferrer">GITHUB</a>
+            <a class="nav-link" href="/llms.txt" target="_blank">LLMS.TXT</a>
+            <a class="nav-link" href="/posts/feed.atom" target="_blank">RSS/ATOM</a>
           </div>
         </div>
       </nav>
@@ -92,9 +101,9 @@ const {
 
     <!-- Bottom Controls & Footer Bar -->
     <footer id="site-footer" class="site-footer-bar">
-      <span class="footer-copy">PI DEV INC.</span>
+      <span class="footer-copy">SUNXIE · BEIJING</span>
       <div class="bottom-controls">
-        <span class="lang-label" style="margin-right: 14px; opacity: 0.85; font-family: var(--mono-font); font-size: var(--text-ui);">EN</span>
+        <span class="lang-label" style="margin-right: 14px; opacity: 0.85; font-family: var(--mono-font); font-size: var(--text-ui);">ZH</span>
         <button id="theme-toggle" type="button" aria-label="Toggle color theme"><span class="value">AUTO</span></button>
       </div>
     </footer>

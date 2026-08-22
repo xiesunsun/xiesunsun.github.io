@@ -14,7 +14,7 @@
 
 :root {
   --mono-font: 'Departure Mono', 'SFMono-Regular', ui-monospace, monospace;
-  --serif-font: 'PlantinNow', 'Plantin MT Pro', 'Plantin MT Std', 'Plantin', Georgia, serif;
+  --serif-font: 'PlantinNow', 'Plantin MT Pro', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', Georgia, serif;
 
   /* Primitive type scale. Components consume these shared steps instead of
      introducing page-specific pixel sizes. */
@@ -1995,4 +1995,16 @@ body:not(.theme-night) .page--values .disclosure-summary::after {
     margin-inline-start: 0;
   }
 
+}
+
+/* Fix CJK rendering in Email Meta and Disclosures */
+.email-meta-value {
+  font-family: var(--serif-font) !important;
+  text-transform: none !important;
+}
+
+.icon-list li a {
+  font-family: var(--serif-font) !important;
+  font-style: italic;
+  text-transform: none !important;
 }
