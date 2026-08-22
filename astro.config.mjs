@@ -6,5 +6,17 @@ export default defineConfig({
   server: {
     port: 3000,
     host: true
+  },
+  vite: {
+    server: {
+      allowedHosts: true,
+      host: true,
+      port: 3000
+    },
+    preview: {
+      allowedHosts: true,
+      host: true,
+      port: 3000
+    }
   }
 });

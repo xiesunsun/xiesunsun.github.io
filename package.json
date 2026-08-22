@@ -4,15 +4,19 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev --port 3000 --host",
-    "start": "astro dev --port 3000 --host",
     "build": "astro build",
     "preview": "astro preview",
+    "start": "pm2 start scripts/ecosystem.config.cjs",
+    "stop": "pm2 stop scripts/ecosystem.config.cjs",
+    "restart": "pm2 restart scripts/ecosystem.config.cjs",
+    "deploy": "./scripts/deploy.sh",
     "test:sop": "node tests/verify-agent-sop.js"
   },
   "dependencies": {
     "astro": "^5.4.2"
   },
   "devDependencies": {
-    "playwright": "^1.50.0"
+    "playwright": "^1.50.0",
+    "pm2": "^5.4.3"
   }
 }
