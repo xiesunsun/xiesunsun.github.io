@@ -1,0 +1,214 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Agent 生态会形成统一基座吗 | xie&#39;blog</title><meta name="description" content="我觉得 Agent 生态真正可能共享的，不是一套统一的智能，而是一套让不同智能系统能够被可靠运行、观察、比较和改进的基础设施。"><!-- Open Graph --><meta property="og:type" content="website"><meta property="og:site_name" content="xie'blog"><meta property="og:title" content="Agent 生态会形成统一基座吗 | xie'blog"><meta property="og:description" content="我觉得 Agent 生态真正可能共享的，不是一套统一的智能，而是一套让不同智能系统能够被可靠运行、观察、比较和改进的基础设施。"><meta property="og:image" content="/static/favicon/square.svg"><!-- Preload Core Fonts & Textures --><link rel="preload" href="/static/fonts/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/PlantinNowVariable-Upright.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/PlantinNowVariable-Italic.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/static/fonts/departure-mono.css"><link rel="stylesheet" href="/static/fonts/plantin-mt-pro.css"><!-- Noto Serif SC for Elegant Chinese Typography --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/static/styles.css"><link rel="stylesheet" href="/static/prose.css"><link rel="stylesheet" href="/static/reading.css"><link rel="preload" href="/static/paper.png" as="image"><link rel="preload" href="/static/paper-dark.png" as="image"><link rel="icon" type="image/svg+xml" href="/static/favicon/square.svg"><link rel="icon" type="image/x-icon" href="/static/favicon/favicon.ico"><link rel="alternate" type="application/atom+xml" title="xie'blog Feed" href="/posts/feed.atom"><link rel="alternate" type="text/plain" title="LLMs overview" href="/llms.txt"></head> <body hx-boost="true" hx-ext="head-support" hx-select="div.page" hx-target="div.page" hx-swap="outerHTML swap:220ms" class> <!-- Top Reading Progress Bar --> <div id="reading-progress" aria-hidden="true"></div> <!-- SVG Filter for Dynamic Day/Night Logo Coloration --> <svg class="svg-definitions" width="0" height="0" aria-hidden="true" focusable="false"> <defs> <filter id="logo-day-color" color-interpolation-filters="sRGB"> <feFlood flood-color="var(--color-text-day)" result="day-color"></feFlood> <feComposite in="day-color" in2="SourceAlpha" operator="in"></feComposite> </filter> </defs> </svg> <!-- WebGL Background Canvas --> <canvas id="canvas"></canvas> <!-- Shared Site Frame --> <div class="site-frame"> <header class="site-header"> <a href="/" class="center-logo" dir="ltr" aria-label="Home"> <img class="main-logo" id="logo" src="/static/earendil-emblem.svg" alt="xie'blog Emblem"> </a> <nav class="top-nav" dir="ltr" data-site-menu aria-label="Primary navigation"> <div class="menu-trigger"> <button class="menu-trigger-toggle" type="button" aria-expanded="false" aria-controls="site-menu-links" aria-label="Open menu"> <span class="menu-label">MENU</span> </button> </div> <div class="menu-links" id="site-menu-links" hidden> <div class="menu-link-group"> <a class="nav-link" href="/posts/">POSTS</a> <a class="nav-link" href="/categories/">CATEGORIES</a> <a class="nav-link" href="/tags/">TAGS</a> <a class="nav-link" href="/about/">ABOUT</a> </div> <div class="menu-link-group menu-link-group--external" role="group" aria-label="External links"> <a class="nav-link" href="https://github.com/xiesunsun" target="_blank" rel="noopener noreferrer">GITHUB</a> <a class="nav-link" href="/llms.txt" target="_blank">LLMS.TXT</a> <a class="nav-link" href="/posts/feed.atom" target="_blank">RSS/ATOM</a> </div> </div> </nav> </header> <!-- Page Content Container --> <div class="page" hx-history-elt data-page-type="corner-logo">  <main class="content-page page--posts page--post-detail"> <div class="reading-layout"> <!-- Main Content Article Surface --> <article class="content-surface reading-main" aria-label="Agent 生态会形成统一基座吗"> <h1 class="visually-hidden">Agent 生态会形成统一基座吗</h1> <div class="updates-scroll-content"> <!-- RFC Email Meta Header --> <div class="email-meta"> <p> <span class="email-meta-key">Date:</span> <time class="email-meta-value" datetime="2026-07-18T04:00:00.000Z"> Sat, Jul 18, 2026 </time> </p> <p> <span class="email-meta-key">From:</span> <span class="email-meta-value">sunxie &lt;<a href="mailto:ssunxie@163.com">ssunxie@163.com</a>&gt;</span> </p> <p> <span class="email-meta-key">To:</span> <span class="email-meta-value">Fellow Engineers &amp; Agents</span> </p> <p> <span class="email-meta-key">Subject:</span> <span class="email-meta-value" style="font-weight: 600;">Agent 生态会形成统一基座吗</span> </p> <p> <span class="email-meta-key">Stats:</span> <span class="email-meta-value">3.6k 字 · 约 11 分钟阅读</span> </p> <p> <span class="email-meta-key">Tags:</span> <span class="email-meta-value"> <a href="/tags/#Agent" style="margin-right: 8px; text-decoration: underline; text-decoration-style: dotted;">#Agent</a><a href="/tags/#Runtime" style="margin-right: 8px; text-decoration: underline; text-decoration-style: dotted;">#Runtime</a><a href="/tags/#Architecture" style="margin-right: 8px; text-decoration: underline; text-decoration-style: dotted;">#Architecture</a><a href="/tags/#Evaluation" style="margin-right: 8px; text-decoration: underline; text-decoration-style: dotted;">#Evaluation</a> </span> </p> </div> <!-- Main Article Body --> <div class="letter-body"> <p><strong>随着 Agent 产品不断出现，有一个问题会越来越绕不过去：不同业务里的 Agent，到底能不能建立在统一的通用基座上？</strong></p>
+<p>如果这种分离真的成立，那么车机助手、Coding Agent、Data Agent、客服 Agent、研究 Agent，就不必各自从头实现状态管理、工具调用、Context 构造、任务恢复、轨迹记录和评测系统。它们可以共享一套通用运行机制，只根据业务定义自己的任务、状态、工具和评价标准。</p>
+<p>这听起来很像操作系统和应用程序，或者云平台和业务服务之间的关系。但 Agent 是一个由概率模型驱动、依赖动态 Context 和外部环境的闭环系统。它能不能形成类似的软件生态分层，并不那么显而易见。</p>
+<p>我现在越来越愿意把这个问题拆成三句：</p>
+<ol>
+<li>Agent 系统里，哪些部分确实可以通用化？</li>
+<li>哪些内容没法被通用框架替代？</li>
+<li>通用 Runtime 和业务 Agent 之间，应该建立怎样的边界？</li>
+</ol>
+<h2 id="为什么-agent-需要通用基础设施">为什么 Agent 需要通用基础设施</h2>
+<p>不同 Agent 的业务差异非常大。</p>
+<p>车机 Agent 面对车辆状态、驾驶安全和用户偏好；Coding Agent 操作代码仓库、终端和测试环境；Data Agent 面对数据库 Schema、指标口径和权限系统；客服 Agent 则要处理订单、退款和用户关系。</p>
+<p>但如果你看这些系统的内部实现，会发现大量能力反复出现：</p>
+<ul>
+<li>模型调用与模型路由</li>
+<li>Session 和状态持久化</li>
+<li>历史对话与 Memory</li>
+<li>Context 的选择、压缩和注入</li>
+<li>工具注册、调用和结果返回</li>
+<li>权限、审批与安全控制</li>
+<li>长程任务的暂停、恢复和重试</li>
+<li>Trace、Snapshot 与 Replay</li>
+<li>评测任务的执行与结果记录</li>
+<li>成本、延迟和资源预算</li>
+<li>人工介入与回滚</li>
+</ul>
+<p>这些能力并不属于某个特定行业。</p>
+<p>无论 Agent 操作的是车窗、代码还是数据库，它都要回答一些共同问题：</p>
+<ul>
+<li>当前任务进行到哪一步了？</li>
+<li>模型在做决策时看到了什么？</li>
+<li>它为什么选择了这个工具？</li>
+<li>工具执行后世界发生了什么变化？</li>
+<li>失败后从什么状态恢复？</li>
+<li>新版本是否比旧版本更好？</li>
+</ul>
+<p>正是这种跨业务的重复性，让通用 Agent Runtime 有了现实基础。</p>
+<p><strong>通用化的动力，并不来自某个协议或某个热门框架，而来自不同团队正在重复支付相同的工程成本。</strong></p>
+<h2 id="可以被通用化的是运行机制不是业务理解">可以被通用化的，是运行机制，不是业务理解</h2>
+<p>通用 Agent 基座不应该试图理解所有业务，而应该提供与业务相对无关的运行机制。</p>
+<p>我会把它粗略抽象成：</p>
+<p><strong>Agent Runtime = Execution + State + Context + Action + Observation + Evaluation</strong></p>
+<h3 id="执行机制">执行机制</h3>
+<p>Runtime 负责驱动 Agent 循环：观察 → 构造 Context → 模型决策 → 执行行动 → 更新状态。它需要管理任务何时开始、何时继续、何时暂停、何时结束。</p>
+<h3 id="状态管理">状态管理</h3>
+<p>Agent 不是一次性文本生成程序，而是持续运行的状态系统。Runtime 可以统一提供 Session、Checkpoint、状态持久化、分支、回滚、过期管理和并发控制。</p>
+<h3 id="context-运行机制">Context 运行机制</h3>
+<p>Runtime 可以负责从多个来源收集 Context，控制优先级，去重和压缩，记录信息来源，限制 token 预算，并保存最终发送给模型的 Context 快照。业务层不该为每个 Agent 重新实现完整的 Context 管线。</p>
+<h3 id="能力执行">能力执行</h3>
+<p>工具具体做什么由业务定义，但工具如何被可靠执行，可以由基座统一负责：注册、参数校验、超时、重试、权限检查、结果回传、副作用审计。</p>
+<h3 id="可观测性和回放">可观测性和回放</h3>
+<p>Runtime 应天然记录模型版本、Prompt 和 Skill 版本、实际 Context、工具调用、工具结果、状态转移、人工介入和评价结果。它还应支持从历史状态重新运行候选版本，让 Agent 优化从经验判断走向可比较实验。</p>
+<h3 id="评价执行机制">评价执行机制</h3>
+<p>通用 Runtime 可以负责运行回归测试、配对评测、多次采样、Champion–Challenger、Shadow Test，以及成本和延迟统计。</p>
+<p>但评价的具体内容，不能由 Runtime 自己定义。</p>
+<h2 id="无法被通用化的是业务世界语义">无法被通用化的，是业务世界语义</h2>
+<p>通用 Runtime 可以保存状态，却不能决定什么状态重要。</p>
+<p>比如车机用户说：“有点闷。”</p>
+<p>这一请求可能涉及当前车速、外部空气质量、车内温度、车窗状态、空调状态、用户历史偏好、驾驶安全、当前控制权限。Runtime 可以把这些信息保存和注入 Context，但无法自动决定：</p>
+<ul>
+<li>应该开窗还是开空调</li>
+<li>是否应该先询问用户</li>
+<li>高速行驶时能否执行</li>
+<li>什么行为才算真正满足用户</li>
+</ul>
+<p>这些判断属于业务世界语义。</p>
+<p>同样，Coding Agent 的 Runtime 可以跑测试，但它不能替业务定义：</p>
+<ul>
+<li>哪些测试是发布门槛</li>
+<li>哪些代码变化属于高风险</li>
+<li>测试通过是否足以代表任务完成</li>
+<li>是否需要人工代码审查</li>
+</ul>
+<p>所以 Agent 系统里存在一个核心边界：</p>
+<p><strong>通用层负责机制，业务层负责意义。</strong></p>
+<p>通用 Runtime 回答：Agent 如何运行、如何保存、如何行动、如何恢复、如何被观察？</p>
+<p>业务 Agent 回答：Agent 生活在什么世界、要完成什么任务、哪些行动是合理的、什么结果才算正确？</p>
+<h2 id="合理的-agent-系统不是两层而是三部分">合理的 Agent 系统不是两层，而是三部分</h2>
+<p>一个更完整的抽象，我会写成：</p>
+<p><strong>Agent System = Runtime + Business Agent Package + Environment</strong></p>
+<h3 id="runtime">Runtime</h3>
+<p>提供通用执行机制：模型调用、状态、Context、工具执行、权限、Trace、Replay、Evaluation、Lifecycle。</p>
+<h3 id="business-agent-package">Business Agent Package</h3>
+<p>定义业务世界：Task、State Schema、Context Provider、Skill、Workflow、Policy、Capability、Evaluator、Simulator、Risk Boundary。</p>
+<h3 id="environment">Environment</h3>
+<p>提供真实可操作对象：车辆、数据库、文件系统、代码仓库、浏览器、企业系统、外部 API。</p>
+<p>Runtime 不理解业务，但能够加载业务包；业务包不负责重造运行时，而是声明自己依赖什么世界和能力；Environment 提供实际状态与行动。</p>
+<p>我觉得这个三分法，比简单的“框架 vs 应用”更接近 Agent 的真实结构。</p>
+<h2 id="真正需要建立的是-agent-应用契约">真正需要建立的，是 Agent 应用契约</h2>
+<p>如果通用 Runtime 与业务层要稳定分离，中间必须存在一个清晰契约。</p>
+<p>这个契约不应该只是一个 Prompt 文件，也不应该只是工具列表。它至少需要描述下面几层。</p>
+<h3 id="任务契约">任务契约</h3>
+<p>一个任务需要定义初始输入、所需状态、可采取的行动、完成条件、失败条件、时间和成本预算、是否允许人工介入。</p>
+<p>如果没有明确任务契约，Agent 只能靠模型自己猜任务是否完成。</p>
+<h3 id="状态契约">状态契约</h3>
+<p>业务层需要定义：世界中有哪些状态，状态从哪里获得，状态何时失效，哪些任务依赖哪些状态，哪些状态可以写入 Memory，哪些状态涉及隐私和权限。</p>
+<p>Runtime 负责保存和版本化状态，但状态的业务含义必须由业务层声明。</p>
+<h3 id="context-契约">Context 契约</h3>
+<p>Context 不应只是任意文本，而应带有来源、时间、版本、有效期、优先级、敏感级别、注入原因，以及与任务的关系。</p>
+<p>这样系统才能回答：这段信息为什么进入模型？它是否已经过时？Replay 时能否恢复？</p>
+<h3 id="行动与副作用契约">行动与副作用契约</h3>
+<p>一个工具不能只有名称、描述和参数，还应说明前置条件、权限、是否只读、是否有副作用、是否可逆、是否幂等、风险等级、成功后的状态变化、如何验证执行结果、失败后如何补偿。</p>
+<p>Agent 操作真实世界时，副作用语义往往比函数调用格式更重要。</p>
+<h3 id="评价契约">评价契约</h3>
+<p>业务层需要明确：什么是成功，什么是不可接受的失败，哪些指标必须满足，哪些结果需要人工判断，哪些风险不能被平均分抵消，Replay 保真度达到什么程度才能得出结论。</p>
+<p>Runtime 可以执行评测，但不能替业务定义真实价值。</p>
+<h2 id="统一基座不能保证行为一致">统一基座不能保证行为一致</h2>
+<p>即使同一个业务 Agent Package 可以被不同 Runtime 加载，也不意味着它会产生完全相同的行为。</p>
+<p>Agent 行为大致可以看成：</p>
+<p><strong>B = F(Package, Runtime, Model, Context, Tools, Environment)</strong></p>
+<p>只要其中任意一项变化，最终行为就可能变化：</p>
+<ul>
+<li>不同模型的工具选择能力不同</li>
+<li>不同 Runtime 的 Context 顺序不同</li>
+<li>不同 Memory 机制保留的信息不同</li>
+<li>不同推理预算导致规划深度不同</li>
+<li>不同工具错误反馈影响恢复策略</li>
+</ul>
+<p>因此，未来 Agent 的可移植性，更可能意味着：</p>
+<ul>
+<li>可以加载</li>
+<li>可以运行</li>
+<li>可以观测</li>
+<li>可以回放</li>
+<li>可以评价</li>
+<li>可以比较</li>
+</ul>
+<p>而不是：</p>
+<ul>
+<li>换模型、换 Runtime 后仍然行为完全等价</li>
+</ul>
+<p><strong>统一基座提供的是可操作性和实验一致性，而不是智能等价性。</strong></p>
+<p>这一点我觉得特别值得反复强调。很多人一听到“统一基座”，就会默认它应该带来“同样的智能表现”。但在 Agent 里，那几乎是不现实的。</p>
+<h2 id="生态更可能统一什么">生态更可能统一什么</h2>
+<p>Agent 生态可能按照由外向内的顺序逐渐收敛。</p>
+<p>最容易统一的是连接和数据格式，例如模型接口、工具调用和外部资源接入。</p>
+<p>接下来更可能通用化的是：</p>
+<ul>
+<li>状态持久化</li>
+<li>Trace</li>
+<li>Checkpoint</li>
+<li>Replay</li>
+<li>权限</li>
+<li>沙箱</li>
+<li>成本统计</li>
+<li>任务生命周期</li>
+</ul>
+<p>再往后，才可能出现更复杂的业务包契约，例如 Task、State、Action、Evaluation、Simulation。</p>
+<p>越靠近业务真实价值，标准化就越困难。</p>
+<p>所以我现在的判断是：未来更可能形成多个 Runtime 并存的生态，而不是一个框架统一所有 Agent。不同 Runtime 可以在性能、安全、易用性、实时性和部署方式上竞争，但逐渐共享某些稳定的运行和数据抽象。</p>
+<h2 id="需要警惕过度抽象">需要警惕过度抽象</h2>
+<p>通用化并不总是好事。</p>
+<p>一个抽象若想覆盖所有 Agent，很容易掉进两种坑。</p>
+<h3 id="抽象过弱">抽象过弱</h3>
+<p>只提供最基础的模型调用和工具循环，真正困难的状态、评价、回放和风险问题，仍然留给业务自己实现。这种框架虽然“通用”，但复用价值有限。</p>
+<h3 id="抽象过强">抽象过强</h3>
+<p>试图用统一 Workflow、统一状态结构和统一评价模型表达所有业务。这种框架最终可能过于复杂，限制模型能力，难以适应特殊业务，还把业务语义藏进大量配置和 Hook 中。</p>
+<p>因此，合理边界不是抽象得越多越好，而是：</p>
+<p><strong>通用层提供稳定机制，同时允许业务层保留对世界语义的完整表达能力。</strong></p>
+<h2 id="通用基座真正带来的生态价值">通用基座真正带来的生态价值</h2>
+<p>如果这一分层能够成立，Agent 生态会发生几个重要变化。</p>
+<h3 id="业务开发者不再重复造基础设施">业务开发者不再重复造基础设施</h3>
+<p>他们可以把精力集中在业务状态、任务定义、工具语义、成功标准、风险边界和模拟环境上。</p>
+<h3 id="runtime-可以独立演化">Runtime 可以独立演化</h3>
+<p>Runtime 厂商可以专注执行效率、状态可靠性、Context 编译、Trace、Replay、安全和权限、长程任务恢复。</p>
+<h3 id="评价和训练平台能够消费统一轨迹">评价和训练平台能够消费统一轨迹</h3>
+<p>如果运行数据结构逐渐统一，评测平台和训练平台就可以直接使用任务状态、Context、决策、工具结果、人工修正和最终评价。这会使 Agent 的业务执行、系统优化和模型训练更容易形成闭环。</p>
+<h3 id="业务-agent-可以形成独立生态资产">业务 Agent 可以形成独立生态资产</h3>
+<p>一个真正成熟的业务 Agent，不再只是 Prompt 和几个工具，而是一个包含任务、状态、策略、评价和模拟环境的完整软件包。</p>
+<h2 id="我对-agent-生态发展的判断">我对 Agent 生态发展的判断</h2>
+<p>所以我认为，Agent 生态形成“通用基座与业务定制层分离”的方向是合理的，但需要准确理解这种统一。</p>
+<p>它不会表现为：</p>
+<blockquote>
+<p>所有 Agent 都运行在同一个框架中。</p>
+</blockquote>
+<p>而更可能表现为：</p>
+<p><strong>多个 Runtime 提供相似的运行机制，业务 Agent 以任务、状态、能力和评价为核心进行定义，二者之间逐渐形成稳定契约。</strong></p>
+<p>统一的是：</p>
+<ul>
+<li>生命周期</li>
+<li>状态与轨迹</li>
+<li>执行机制</li>
+<li>可观测性</li>
+<li>回放与评价能力</li>
+</ul>
+<p>无法完全统一的是：</p>
+<ul>
+<li>业务世界</li>
+<li>任务目标</li>
+<li>状态语义</li>
+<li>行动副作用</li>
+<li>风险边界</li>
+<li>真实成功标准</li>
+</ul>
+<h2 id="结语">结语</h2>
+<p>Agent 生态真正需要寻找的，不是一个万能框架，而是一条稳定的分界线：</p>
+<p><strong>哪些能力属于所有 Agent 都需要的运行机制，哪些能力属于具体业务不可替代的世界语义？</strong></p>
+<p>如果这条边界能够建立，Agent 开发就会逐渐从“每个团队重新实现一套 Agent”，转向：</p>
+<p><strong>在通用 Runtime 上，对具体业务世界进行建模。</strong></p>
+<p>届时，Agent 的核心竞争力也不会只是模型能力或者 Prompt 技巧，而会越来越集中在：</p>
+<ul>
+<li>谁能更准确地定义任务</li>
+<li>谁能更完整地表达业务状态</li>
+<li>谁能更可靠地验证结果</li>
+<li>谁能更真实地模拟环境</li>
+<li>谁能把运行轨迹转化为可持续改进的数据</li>
+</ul>
+<p>所以，未来 Agent 生态真正可能共享的，不是一套统一的智能，而是一套让不同智能系统能够被可靠运行、观察、比较和改进的基础设施。</p> </div> <!-- Post Epilogue with Author Signoff & Navigation --> <footer class="post-epilogue"> <p class="author-signature">
+— 写字的人，在灯下 · sunxie
+</p> <!-- Previous / Next Post Grid --> <div class="post-nav-grid"> <a class="post-nav-card" href="/posts/2026-07-18-agent-engineering-core-concepts/"> <div class="post-nav-dir">&lt; PREVIOUS (Sat, Jul 18, 2026)</div> <div class="post-nav-title">Agent 不是模型加工具，而是一类新的系统工程对象</div> </a> <a class="post-nav-card" href="/posts/2026-07-18-agent-as-silent-service/" style="text-align: right;"> <div class="post-nav-dir">NEXT (Sat, Jul 18, 2026) &gt;</div> <div class="post-nav-title">Agent 的新产品形态，可能不是聊天助手，而是静默服务</div> </a> </div> <!-- Footer Actions --> <div class="post-footer-actions"> <a href="/posts/" style="text-decoration: underline; text-decoration-style: dotted;">
+&lt; ALL ESSAYS
+</a> <a href="#reading-progress" style="text-decoration: underline; text-decoration-style: dotted;">
+^ TOP
+</a> </div> </footer> </div> </article> <!-- Desktop Floating Sticky TOC --> <aside class="reading-aside" aria-label="文章目录"> <div class="toc-heading">// CONTENTS</div> <ul class="toc-list"> <li class="toc-item toc-item--depth-2"> <a class="toc-link" href="#为什么-agent-需要通用基础设施"> 为什么 Agent 需要通用基础设施 </a> </li><li class="toc-item toc-item--depth-2"> <a class="toc-link" href="#可以被通用化的是运行机制不是业务理解"> 可以被通用化的，是运行机制，不是业务理解 </a> </li><li class="toc-item toc-item--depth-3"> <a class="toc-link" href="#执行机制"> 执行机制 </a> </li><li class="toc-item toc-item--depth-3"> <a class="toc-link" href="#状态管理"> 状态管理 </a> </li><li class="toc-item toc-item--depth-3"> <a class="toc-link" href="#context-运行机制"> Context 运行机制 </a> </li><li class="toc-item toc-item--depth-3"> <a class="toc-link" href="#能力执行"> 能力执行 </a> </li><li class="toc-item toc-item--depth-3"> <a class="toc-link" href="#可观测性和回放"> 可观测性和回放 </a> </li><li class="toc-item toc-item--depth-3"> <a class="toc-link" href="#评价执行机制"> 评价执行机制 </a> </li><li class="toc-item toc-item--depth-2"> <a class="toc-link" href="#无法被通用化的是业务世界语义"> 无法被通用化的，是业务世界语义 </a> </li><li class="toc-item toc-item--depth-2"> <a class="toc-link" href="#合理的-agent-系统不是两层而是三部分"> 合理的 Agent 系统不是两层，而是三部分 </a> </li><li class="toc-item toc-item--depth-3"> <a class="toc-link" href="#runtime"> Runtime </a> </li><li class="toc-item toc-item--depth-3"> <a class="toc-link" href="#business-agent-package"> Business Agent Package </a> </li><li class="toc-item toc-item--depth-3"> <a class="toc-link" href="#environment"> Environment </a> </li><li class="toc-item toc-item--depth-2"> <a class="toc-link" href="#真正需要建立的是-agent-应用契约"> 真正需要建立的，是 Agent 应用契约 </a> </li><li class="toc-item toc-item--depth-3"> <a class="toc-link" href="#任务契约"> 任务契约 </a> </li><li class="toc-item toc-item--depth-3"> <a class="toc-link" href="#状态契约"> 状态契约 </a> </li><li class="toc-item toc-item--depth-3"> <a class="toc-link" href="#context-契约"> Context 契约 </a> </li><li class="toc-item toc-item--depth-3"> <a class="toc-link" href="#行动与副作用契约"> 行动与副作用契约 </a> </li><li class="toc-item toc-item--depth-3"> <a class="toc-link" href="#评价契约"> 评价契约 </a> </li><li class="toc-item toc-item--depth-2"> <a class="toc-link" href="#统一基座不能保证行为一致"> 统一基座不能保证行为一致 </a> </li><li class="toc-item toc-item--depth-2"> <a class="toc-link" href="#生态更可能统一什么"> 生态更可能统一什么 </a> </li><li class="toc-item toc-item--depth-2"> <a class="toc-link" href="#需要警惕过度抽象"> 需要警惕过度抽象 </a> </li><li class="toc-item toc-item--depth-3"> <a class="toc-link" href="#抽象过弱"> 抽象过弱 </a> </li><li class="toc-item toc-item--depth-3"> <a class="toc-link" href="#抽象过强"> 抽象过强 </a> </li><li class="toc-item toc-item--depth-2"> <a class="toc-link" href="#通用基座真正带来的生态价值"> 通用基座真正带来的生态价值 </a> </li><li class="toc-item toc-item--depth-3"> <a class="toc-link" href="#业务开发者不再重复造基础设施"> 业务开发者不再重复造基础设施 </a> </li><li class="toc-item toc-item--depth-3"> <a class="toc-link" href="#runtime-可以独立演化"> Runtime 可以独立演化 </a> </li><li class="toc-item toc-item--depth-3"> <a class="toc-link" href="#评价和训练平台能够消费统一轨迹"> 评价和训练平台能够消费统一轨迹 </a> </li><li class="toc-item toc-item--depth-3"> <a class="toc-link" href="#业务-agent-可以形成独立生态资产"> 业务 Agent 可以形成独立生态资产 </a> </li><li class="toc-item toc-item--depth-2"> <a class="toc-link" href="#我对-agent-生态发展的判断"> 我对 Agent 生态发展的判断 </a> </li><li class="toc-item toc-item--depth-2"> <a class="toc-link" href="#结语"> 结语 </a> </li> </ul> </aside> </div> <!-- Mobile Floating TOC Pill Button & Drawer -->  <button id="mobile-toc-toggle" class="mobile-toc-toggle-btn" type="button" aria-label="查看目录"> <span>✶</span> <span>CONTENTS</span> </button> <div id="mobile-toc-drawer" class="mobile-toc-drawer" aria-label="移动端目录抽屉"> <div class="mobile-toc-header"> <span>// TABLE OF CONTENTS</span> <button id="mobile-toc-close" class="mobile-toc-close-btn" type="button">[ CLOSE X ]</button> </div> <ul class="toc-list"> <li class="toc-item toc-item--depth-2" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#为什么-agent-需要通用基础设施"> 为什么 Agent 需要通用基础设施 </a> </li><li class="toc-item toc-item--depth-2" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#可以被通用化的是运行机制不是业务理解"> 可以被通用化的，是运行机制，不是业务理解 </a> </li><li class="toc-item toc-item--depth-3" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#执行机制"> 执行机制 </a> </li><li class="toc-item toc-item--depth-3" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#状态管理"> 状态管理 </a> </li><li class="toc-item toc-item--depth-3" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#context-运行机制"> Context 运行机制 </a> </li><li class="toc-item toc-item--depth-3" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#能力执行"> 能力执行 </a> </li><li class="toc-item toc-item--depth-3" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#可观测性和回放"> 可观测性和回放 </a> </li><li class="toc-item toc-item--depth-3" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#评价执行机制"> 评价执行机制 </a> </li><li class="toc-item toc-item--depth-2" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#无法被通用化的是业务世界语义"> 无法被通用化的，是业务世界语义 </a> </li><li class="toc-item toc-item--depth-2" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#合理的-agent-系统不是两层而是三部分"> 合理的 Agent 系统不是两层，而是三部分 </a> </li><li class="toc-item toc-item--depth-3" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#runtime"> Runtime </a> </li><li class="toc-item toc-item--depth-3" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#business-agent-package"> Business Agent Package </a> </li><li class="toc-item toc-item--depth-3" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#environment"> Environment </a> </li><li class="toc-item toc-item--depth-2" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#真正需要建立的是-agent-应用契约"> 真正需要建立的，是 Agent 应用契约 </a> </li><li class="toc-item toc-item--depth-3" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#任务契约"> 任务契约 </a> </li><li class="toc-item toc-item--depth-3" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#状态契约"> 状态契约 </a> </li><li class="toc-item toc-item--depth-3" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#context-契约"> Context 契约 </a> </li><li class="toc-item toc-item--depth-3" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#行动与副作用契约"> 行动与副作用契约 </a> </li><li class="toc-item toc-item--depth-3" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#评价契约"> 评价契约 </a> </li><li class="toc-item toc-item--depth-2" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#统一基座不能保证行为一致"> 统一基座不能保证行为一致 </a> </li><li class="toc-item toc-item--depth-2" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#生态更可能统一什么"> 生态更可能统一什么 </a> </li><li class="toc-item toc-item--depth-2" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#需要警惕过度抽象"> 需要警惕过度抽象 </a> </li><li class="toc-item toc-item--depth-3" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#抽象过弱"> 抽象过弱 </a> </li><li class="toc-item toc-item--depth-3" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#抽象过强"> 抽象过强 </a> </li><li class="toc-item toc-item--depth-2" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#通用基座真正带来的生态价值"> 通用基座真正带来的生态价值 </a> </li><li class="toc-item toc-item--depth-3" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#业务开发者不再重复造基础设施"> 业务开发者不再重复造基础设施 </a> </li><li class="toc-item toc-item--depth-3" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#runtime-可以独立演化"> Runtime 可以独立演化 </a> </li><li class="toc-item toc-item--depth-3" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#评价和训练平台能够消费统一轨迹"> 评价和训练平台能够消费统一轨迹 </a> </li><li class="toc-item toc-item--depth-3" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#业务-agent-可以形成独立生态资产"> 业务 Agent 可以形成独立生态资产 </a> </li><li class="toc-item toc-item--depth-2" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#我对-agent-生态发展的判断"> 我对 Agent 生态发展的判断 </a> </li><li class="toc-item toc-item--depth-2" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#结语"> 结语 </a> </li> </ul> </div>  </main>  </div> <!-- Bottom Controls & Footer Bar --> <footer id="site-footer" class="site-footer-bar"> <span class="footer-copy">SUNXIE · BEIJING</span> <div class="bottom-controls"> <span class="lang-label" style="margin-right: 14px; opacity: 0.85; font-family: var(--mono-font); font-size: var(--text-ui);">ZH</span> <button id="theme-toggle" type="button" aria-label="Toggle color theme"><span class="value">AUTO</span></button> </div> </footer> </div> <!-- Runtime Client Scripts --> <script src="/static/htmx-bundle.min.js"></script> <script src="/static/purify.min.js"></script> <script src="/static/i18n.js"></script> <script src="/static/script.js"></script> <script src="/static/reading-enhancements.js"></script> </body> </html>

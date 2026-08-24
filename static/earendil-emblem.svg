@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120" fill="none">
+  <!-- Bespoke xie'blog Emblem: The Writer's Nib, Lighthouse Beacon & Radiant 8-Point Star -->
+  <g class="emblem-group" fill="currentColor">
+    <!-- Stylized Pen Nib & Lighthouse Tower Body -->
+    <path d="M50 4 
+             C56 22 74 48 74 74 
+             C74 88 64 98 50 98 
+             C36 98 26 88 26 74 
+             C26 48 44 22 50 4 Z 
+             M50 28 
+             C47 38 42 50 42 62 
+             C42 66 45 70 50 70 
+             C55 70 58 66 58 62 
+             C58 50 53 38 50 28 Z" 
+          fill-rule="evenodd" />
+
+    <!-- Center Radiant 8-Pointed Star (✶) / Lamp Light Core -->
+    <path d="M50 56 
+             L51.8 61.2 L57 63 L51.8 64.8 L50 70 L48.2 64.8 L43 63 L48.2 61.2 Z" />
+
+    <!-- Base Quill Breather Slit / Foundation Pedestal -->
+    <path d="M48.5 76 H51.5 V108 H48.5 Z" />
+    <path d="M38 108 H62 V112 H38 Z" />
+  </g>
+</svg>

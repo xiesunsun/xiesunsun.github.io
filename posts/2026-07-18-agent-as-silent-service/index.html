@@ -1,0 +1,262 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Agent 的新产品形态，可能不是聊天助手，而是静默服务 | xie&#39;blog</title><meta name="description" content="如果 Agent 只是一个更聪明的聊天助手，那它确实很无聊。真正值得期待的，是后台主动、前台克制的静默服务。"><!-- Open Graph --><meta property="og:type" content="website"><meta property="og:site_name" content="xie'blog"><meta property="og:title" content="Agent 的新产品形态，可能不是聊天助手，而是静默服务 | xie'blog"><meta property="og:description" content="如果 Agent 只是一个更聪明的聊天助手，那它确实很无聊。真正值得期待的，是后台主动、前台克制的静默服务。"><meta property="og:image" content="/static/favicon/square.svg"><!-- Preload Core Fonts & Textures --><link rel="preload" href="/static/fonts/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/PlantinNowVariable-Upright.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/PlantinNowVariable-Italic.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/static/fonts/departure-mono.css"><link rel="stylesheet" href="/static/fonts/plantin-mt-pro.css"><!-- Noto Serif SC for Elegant Chinese Typography --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/static/styles.css"><link rel="stylesheet" href="/static/prose.css"><link rel="stylesheet" href="/static/reading.css"><link rel="preload" href="/static/paper.png" as="image"><link rel="preload" href="/static/paper-dark.png" as="image"><link rel="icon" type="image/svg+xml" href="/static/favicon/square.svg"><link rel="icon" type="image/x-icon" href="/static/favicon/favicon.ico"><link rel="alternate" type="application/atom+xml" title="xie'blog Feed" href="/posts/feed.atom"><link rel="alternate" type="text/plain" title="LLMs overview" href="/llms.txt"></head> <body hx-boost="true" hx-ext="head-support" hx-select="div.page" hx-target="div.page" hx-swap="outerHTML swap:220ms" class> <!-- Top Reading Progress Bar --> <div id="reading-progress" aria-hidden="true"></div> <!-- SVG Filter for Dynamic Day/Night Logo Coloration --> <svg class="svg-definitions" width="0" height="0" aria-hidden="true" focusable="false"> <defs> <filter id="logo-day-color" color-interpolation-filters="sRGB"> <feFlood flood-color="var(--color-text-day)" result="day-color"></feFlood> <feComposite in="day-color" in2="SourceAlpha" operator="in"></feComposite> </filter> </defs> </svg> <!-- WebGL Background Canvas --> <canvas id="canvas"></canvas> <!-- Shared Site Frame --> <div class="site-frame"> <header class="site-header"> <a href="/" class="center-logo" dir="ltr" aria-label="Home"> <img class="main-logo" id="logo" src="/static/earendil-emblem.svg" alt="xie'blog Emblem"> </a> <nav class="top-nav" dir="ltr" data-site-menu aria-label="Primary navigation"> <div class="menu-trigger"> <button class="menu-trigger-toggle" type="button" aria-expanded="false" aria-controls="site-menu-links" aria-label="Open menu"> <span class="menu-label">MENU</span> </button> </div> <div class="menu-links" id="site-menu-links" hidden> <div class="menu-link-group"> <a class="nav-link" href="/posts/">POSTS</a> <a class="nav-link" href="/categories/">CATEGORIES</a> <a class="nav-link" href="/tags/">TAGS</a> <a class="nav-link" href="/about/">ABOUT</a> </div> <div class="menu-link-group menu-link-group--external" role="group" aria-label="External links"> <a class="nav-link" href="https://github.com/xiesunsun" target="_blank" rel="noopener noreferrer">GITHUB</a> <a class="nav-link" href="/llms.txt" target="_blank">LLMS.TXT</a> <a class="nav-link" href="/posts/feed.atom" target="_blank">RSS/ATOM</a> </div> </div> </nav> </header> <!-- Page Content Container --> <div class="page" hx-history-elt data-page-type="corner-logo">  <main class="content-page page--posts page--post-detail"> <div class="reading-layout"> <!-- Main Content Article Surface --> <article class="content-surface reading-main" aria-label="Agent 的新产品形态，可能不是聊天助手，而是静默服务"> <h1 class="visually-hidden">Agent 的新产品形态，可能不是聊天助手，而是静默服务</h1> <div class="updates-scroll-content"> <!-- RFC Email Meta Header --> <div class="email-meta"> <p> <span class="email-meta-key">Date:</span> <time class="email-meta-value" datetime="2026-07-18T06:00:00.000Z"> Sat, Jul 18, 2026 </time> </p> <p> <span class="email-meta-key">From:</span> <span class="email-meta-value">sunxie &lt;<a href="mailto:ssunxie@163.com">ssunxie@163.com</a>&gt;</span> </p> <p> <span class="email-meta-key">To:</span> <span class="email-meta-value">Fellow Engineers &amp; Agents</span> </p> <p> <span class="email-meta-key">Subject:</span> <span class="email-meta-value" style="font-weight: 600;">Agent 的新产品形态，可能不是聊天助手，而是静默服务</span> </p> <p> <span class="email-meta-key">Stats:</span> <span class="email-meta-value">3.7k 字 · 约 11 分钟阅读</span> </p> <p> <span class="email-meta-key">Tags:</span> <span class="email-meta-value"> <a href="/tags/#Agent" style="margin-right: 8px; text-decoration: underline; text-decoration-style: dotted;">#Agent</a><a href="/tags/#Product" style="margin-right: 8px; text-decoration: underline; text-decoration-style: dotted;">#Product</a><a href="/tags/#Runtime" style="margin-right: 8px; text-decoration: underline; text-decoration-style: dotted;">#Runtime</a><a href="/tags/#UX" style="margin-right: 8px; text-decoration: underline; text-decoration-style: dotted;">#UX</a> </span> </p> </div> <!-- Main Article Body --> <div class="letter-body"> <p><strong>谈到 Agent，今天最常见的产品形态仍然是聊天框。</strong></p>
+<p>用户输入一句话，系统理解意图、调用工具、返回结果。客服机器人、语音助手、个人助理，也大多沿用类似的交互方式。</p>
+<p>这很容易让人产生一个疑问：</p>
+<p><strong>如果 Agent 最终只是一个更聪明的聊天助手，那么它到底带来了什么新的产品形态？</strong></p>
+<p>客服、Siri、小爱同学、Cortana 早已存在；聊天窗口更不是新鲜事物。如果 Agent 只是让这些旧产品回答得更自然、工具调用得更复杂，那么它带来的可能只是能力升级，而不是产品范式的变化。</p>
+<p>经过前面几篇对 Agent Runtime、业务世界、状态管理、评价和回放的讨论，我越来越倾向于一个判断：</p>
+<p><strong>Agent 真正可能改变的，不是人如何向软件说话，而是服务如何被启动，以及人与软件之间如何分配责任。</strong></p>
+<p>从这个角度看，Agent 更自然的产品形态或许不是“对话助手”，而是：</p>
+<p><strong>后台主动运行、前台保持克制的静默服务。</strong></p>
+<h2 id="传统产品的服务通常由用户主动启动">传统产品的服务，通常由用户主动启动</h2>
+<p>传统软件的基本交互逻辑很清楚：</p>
+<p>用户发现需求 → 找到产品 → 选择功能 → 完成操作 → 检查结果</p>
+<p>用户需要知道：</p>
+<ul>
+<li>应该打开哪个应用</li>
+<li>应该进入哪个页面</li>
+<li>应该点击哪个按钮</li>
+<li>需要提供哪些信息</li>
+<li>下一步应该做什么</li>
+</ul>
+<p>即使是语音助手和客服机器人，通常也只是把“点击功能”改成了“说出命令”。用户仍然是整个过程的驱动者。</p>
+<p>比如用户需要先意识到航班延误会影响后续行程，然后主动查询航班、查看后续日程、搜索替代航班、比较价格、联系酒店或会议参与者、修改日历、完成改签。</p>
+<p>传统助手可以帮助完成其中某一步，但它通常不会持续承担整个目标。</p>
+<h2 id="agent-的变化是从用户驱动转向状态驱动">Agent 的变化，是从用户驱动转向状态驱动</h2>
+<p>Agent 更适合的工作方式，不是等待用户不断发出 Query，而是持续观察任务和环境状态。</p>
+<p>它的运行逻辑更接近：</p>
+<p>环境发生变化 → Agent 判断是否影响目标 → 生成应对方案 → 在权限内执行 → 必要时请求确认 → 验证结果</p>
+<p>例如，一个负责管理出差的 Agent 可以持续观察航班状态、酒店预订、日历安排、天气、交通、预算和报销规则。当航班取消时，它不必等待用户发现问题，而可以主动：</p>
+<ul>
+<li>分析后续日程是否受到影响</li>
+<li>搜索可替代航班</li>
+<li>比较价格、时间和取消政策</li>
+<li>暂时保留合理选项</li>
+<li>需要额外支出时请求用户确认</li>
+<li>完成后更新日历并通知相关人员</li>
+</ul>
+<p>这里最重要的变化，不是 Agent 主动发了一条消息，而是：</p>
+<p><strong>系统开始持续承担一个目标，而不是被动响应一次请求。</strong></p>
+<h2 id="主动服务不等于频繁打扰用户">主动服务不等于频繁打扰用户</h2>
+<p>“主动服务”很容易被误解成更加积极地推送提醒。</p>
+<p>但频繁打扰用户，并不是 Agent 的理想形态。</p>
+<p>真正有价值的主动服务，应该是：</p>
+<p><strong>后台主动 + 前台克制</strong></p>
+<p>Agent 在后台持续观察、判断和准备，但只有在真正需要用户参与时才出现。</p>
+<p>理想情况下，用户只会看到三类交互。</p>
+<h3 id="无感完成">无感完成</h3>
+<p>对于低风险、可验证、可恢复的任务，Agent 可以直接完成。比如整理文件、汇总会议材料、收集报销凭证、修复低风险格式问题、更新项目状态、生成候选方案。</p>
+<h3 id="简洁通知">简洁通知</h3>
+<p>事情已经完成，用户只需要知情。比如：</p>
+<blockquote>
+<p>明天下午的会议因航班延误已调整到 16:00，相关人员已经确认。</p>
+</blockquote>
+<h3 id="关键确认">关键确认</h3>
+<p>任务涉及成本、风险或真实价值冲突，需要用户作出判断。比如：</p>
+<blockquote>
+<p>最早可改签航班需要额外支付 680 元，晚一班无需额外费用，但会错过下午会议。请选择方案。</p>
+</blockquote>
+<p>所以，静默服务不是取消用户控制，而是减少用户在低价值操作上的参与。</p>
+<h2 id="agent-真正改变的是人与软件的劳动分工">Agent 真正改变的，是人与软件的劳动分工</h2>
+<p>传统软件要求人负责整个执行过程，软件只完成明确操作。</p>
+<p>Agent 则可能形成新的分工方式。</p>
+<h3 id="agent-负责">Agent 负责</h3>
+<ul>
+<li>重复操作</li>
+<li>信息收集</li>
+<li>状态跟踪</li>
+<li>候选方案生成</li>
+<li>可验证执行</li>
+<li>低风险异常处理</li>
+<li>长时间等待和持续监控</li>
+</ul>
+<h3 id="人负责">人负责</h3>
+<ul>
+<li>目标</li>
+<li>价值判断</li>
+<li>风险偏好</li>
+<li>权限边界</li>
+<li>异常决策</li>
+<li>最终验收</li>
+</ul>
+<p>这意味着用户不再是每一步的操作者，而逐渐变成：</p>
+<ul>
+<li>目标定义者</li>
+<li>权限授予者</li>
+<li>例外处理者</li>
+<li>最终验收者</li>
+</ul>
+<p>因此，Agent 产品的核心，也不应该只是“如何让用户和模型聊得更自然”，而应该是：</p>
+<p><strong>如何让用户安全地委托目标，并只在关键节点重新进入执行过程。</strong></p>
+<h2 id="主动服务存在不同成熟层次">主动服务存在不同成熟层次</h2>
+<p>并不是所有主动功能都可以称为 Agent。</p>
+<p>我会把主动服务粗略分成四层。</p>
+<h3 id="第一层请求响应">第一层：请求响应</h3>
+<p>用户给出明确命令，系统执行。比如“明天九点提醒我开会”。传统助手已经能够完成。</p>
+<h3 id="第二层规则触发">第二层：规则触发</h3>
+<p>系统根据固定条件执行预设动作。比如“会议开始前十分钟发送提醒”。这属于传统自动化，不一定需要 Agent。</p>
+<h3 id="第三层语境判断">第三层：语境判断</h3>
+<p>系统需要结合多个状态判断是否应该介入。比如用户下午有线下会议，当前航班延误，原计划到达时间已经不足，其他交通方式也存在风险。系统需要判断问题是否重要、何时通知、应该准备哪些方案。</p>
+<p>这里开始需要较强的 Context 理解和动态规划。</p>
+<h3 id="第四层目标驱动的持续自治">第四层：目标驱动的持续自治</h3>
+<p>用户授予长期目标和行为边界：</p>
+<blockquote>
+<p>尽量保证我的出差日程顺利。额外支出超过 500 元时询问我，其他可取消的低风险变更可以自动处理。</p>
+</blockquote>
+<p>Agent 持续观察环境，并根据目标和权限采取行动。这种形态包含：</p>
+<p><strong>长期目标 + 持续感知 + 动态规划 + 受约束行动 + 异常升级</strong></p>
+<p>这才更接近 Agent-native 的服务。</p>
+<h2 id="产品的基本单位可能从功能变成责任域">产品的基本单位，可能从“功能”变成“责任域”</h2>
+<p>传统软件围绕功能设计：发邮件、查航班、建日程、查数据、填报销、修改代码。</p>
+<p>聊天产品围绕消息设计：User Message → Assistant Message。</p>
+<p>但 Agent 产品更自然的基本单位，可能是：</p>
+<p><strong>持续目标、任务或责任域。</strong></p>
+<p>例如：</p>
+<ul>
+<li>管理我的出差</li>
+<li>保证项目按期推进</li>
+<li>控制云资源成本</li>
+<li>维护代码仓库健康</li>
+<li>处理低风险客服工单</li>
+<li>保证车辆出行准备正常</li>
+</ul>
+<p>用户不再不断寻找功能，而是把一类责任交给 Agent。</p>
+<p>产品设计的中心也会发生变化。</p>
+<p>过去关心的是：功能入口放在哪里？</p>
+<p>未来更重要的问题可能是：</p>
+<ul>
+<li>Agent 负责什么</li>
+<li>可以看到什么</li>
+<li>可以做到哪一步</li>
+<li>什么时候主动介入</li>
+<li>什么时候保持静默</li>
+<li>什么时候必须找人</li>
+<li>如何审计和撤销它的行为</li>
+</ul>
+<h2 id="聊天框可能只是-agent-时代的命令行">聊天框可能只是 Agent 时代的命令行</h2>
+<p>聊天框的优势是通用。</p>
+<p>用户可以用自然语言表达模糊目标、临时要求、复杂约束、中途修改和异常情况。这使聊天框非常适合技术早期的探索。</p>
+<p>但聊天框并不适合表达：</p>
+<ul>
+<li>长任务的进度</li>
+<li>多个并行任务</li>
+<li>权限范围</li>
+<li>风险等级</li>
+<li>审批节点</li>
+<li>行动历史</li>
+<li>产物版本</li>
+<li>可回滚状态</li>
+</ul>
+<p>因此，聊天框可能类似早期计算机中的命令行：</p>
+<ul>
+<li>足够灵活</li>
+<li>可以表达几乎所有需求</li>
+<li>适合专家使用</li>
+<li>但把大量系统复杂性暴露给用户</li>
+</ul>
+<p>当 Agent Runtime 逐渐形成稳定的任务、状态、权限、行动和结果抽象之后，新的交互组件才会真正出现：</p>
+<ul>
+<li>任务卡片</li>
+<li>计划视图</li>
+<li>审批节点</li>
+<li>风险面板</li>
+<li>行动时间线</li>
+<li>产物空间</li>
+<li>权限中心</li>
+<li>回滚与版本历史</li>
+<li>动态生成的表单和决策界面</li>
+</ul>
+<p>聊天不会消失，但会从整个产品退回到一种补充控制方式。</p>
+<h2 id="静默服务为什么高度依赖-agent-runtime">静默服务为什么高度依赖 Agent Runtime</h2>
+<p>主动服务的风险，远高于普通对话。</p>
+<p>对话助手回答错误，可能只是生成了一段不准确的文字；主动 Agent 判断错误，则可能：</p>
+<ul>
+<li>错误修改日程</li>
+<li>产生实际费用</li>
+<li>泄露隐私</li>
+<li>执行不合适的车辆操作</li>
+<li>误删文件</li>
+<li>错过重要异常</li>
+<li>在错误时机打扰用户</li>
+</ul>
+<p>因此，静默服务必须建立在成熟的 Runtime 之上。</p>
+<h3 id="持续状态">持续状态</h3>
+<p>Agent 必须记得长期目标、当前任务、已完成动作、用户偏好，以及尚未解决的问题。</p>
+<h3 id="事件感知">事件感知</h3>
+<p>Agent 需要接收时间变化、业务事件、环境异常、外部系统更新和用户状态变化。</p>
+<h3 id="风险分级">风险分级</h3>
+<p>系统需要区分：可以直接执行，可以执行后通知，必须事前确认，只能提出建议，完全禁止执行。</p>
+<h3 id="可验证行动">可验证行动</h3>
+<p>工具返回成功，并不代表真实世界已经正确变化。Agent 必须检查日历是否真正更新、支付是否完成、文件是否正确生成、车辆状态是否达到预期、代码测试是否真实通过。</p>
+<h3 id="恢复与回滚">恢复与回滚</h3>
+<p>Agent 必须支持暂停、继续、重试、补偿、回滚和人工接管。</p>
+<h3 id="trace-与责任">Trace 与责任</h3>
+<p>用户需要能够知道：Agent 使用了哪些信息，做过哪些操作，为什么采取这些行动，哪些结果由它造成，出错后如何恢复。</p>
+<p>因此，静默服务不是简单给聊天助手增加一个定时器，而是把 Agent 变成持续运行、受到策略和权限约束的业务进程。</p>
+<h2 id="主动服务需要一套新的产品契约">主动服务需要一套新的产品契约</h2>
+<p>前面我们把 Agent 系统抽象为 Runtime + 业务世界 + Environment。</p>
+<p>当考虑静默服务和主动服务后，还需要加入人与 Agent 之间的交互契约。</p>
+<p>可以表示为：</p>
+<p><strong>Service Policy = Trigger + Autonomy + Interruption + Escalation + Accountability</strong></p>
+<ul>
+<li><strong>Trigger</strong>：什么时候介入。系统根据什么事件、状态或长期目标启动服务。</li>
+<li><strong>Autonomy</strong>：可以自主到哪一步。哪些动作可以自行执行，哪些动作只能准备方案。</li>
+<li><strong>Interruption</strong>：什么时候打扰用户。什么情况下值得发送通知，什么情况下应保持静默。</li>
+<li><strong>Escalation</strong>：什么时候必须交给人。涉及高风险、信息不足、价值冲突或越权时，如何升级。</li>
+<li><strong>Accountability</strong>：如何记录和追责。Agent 的信息来源、行动、结果和状态变化如何被保存、解释和撤销。</li>
+</ul>
+<p>这套 Service Policy，可能成为未来 Agent 产品最核心的设计对象。</p>
+<h2 id="runtime-与交互形态会共同演化">Runtime 与交互形态会共同演化</h2>
+<p>交互形态的变化，并不只是 Runtime 单向推动的结果。</p>
+<p>新的交互需求也会反过来迫使 Runtime 建立更严格的能力。</p>
+<p>当产品出现“暂停任务”按钮时，Runtime 必须支持真实的 Checkpoint。</p>
+<p>当产品出现“撤销操作”时，工具必须声明副作用和补偿方法。</p>
+<p>当产品展示“为什么这样做”时，系统必须保存 Context 来源和决策轨迹。</p>
+<p>当用户设置“只在关键节点询问我”时，系统必须具备风险判断和审批策略。</p>
+<p>因此，Runtime 与产品交互会形成共同演化：</p>
+<p>Runtime 能力 → 新交互抽象 → 用户需求 → 更严格的 Runtime 契约</p>
+<p>现在聊天框占据主导，很可能并不是最终设计已经确定，而是底层尚未形成足够稳定的任务对象和控制能力。</p>
+<h2 id="agent-可能先改变服务后台再改变用户前台">Agent 可能先改变服务后台，再改变用户前台</h2>
+<p>还需要注意，产品形态变化并不一定会首先表现为一个全新的消费者界面。</p>
+<p>Agent 可能先改变：</p>
+<ul>
+<li>客服后台如何处理工单</li>
+<li>项目如何被持续跟踪</li>
+<li>软件如何开发和维护</li>
+<li>数据分析如何运行</li>
+<li>企业流程如何协调</li>
+<li>异常如何被发现和处理</li>
+</ul>
+<p>用户看到的仍然可能是：</p>
+<ul>
+<li>一个普通客服页面</li>
+<li>一份报告</li>
+<li>一个传统 App</li>
+<li>一次正常服务结果</li>
+</ul>
+<p>但后台已经从人工流程，变成 Agent 驱动的动态执行系统。</p>
+<p>因此，Agent 产品可以分为两类。</p>
+<h3 id="显性-agent">显性 Agent</h3>
+<p>用户明确知道自己在委托和监督 Agent。</p>
+<h3 id="隐性-agent">隐性 Agent</h3>
+<p>用户仍然使用传统产品，但后台服务已经由 Agent 持续组织和完成。</p>
+<p>后者可能具有更大的业务规模，却不一定表现出明显的“Agent 界面”。</p>
+<h2 id="结语">结语</h2>
+<p>如果 Agent 只是一个更聪明的助手，它确实很无聊。</p>
+<p>如果 Agent 只是一个聊天框，它也很难形成真正新的产品范式。</p>
+<p>Agent 更值得期待的方向是：</p>
+<p><strong>从等待用户发起请求的功能系统，转变为围绕长期目标持续运行的服务系统。</strong></p>
+<p>它在后台主动感知状态、组织任务、执行低风险操作，并在真正需要价值判断时把用户重新拉入过程。</p>
+<p>因此，Agent-native 产品的核心不再是：</p>
+<blockquote>
+<p>用户如何与模型对话？</p>
+</blockquote>
+<p>而是：</p>
+<p><strong>用户如何委托责任、设置权限、定义打扰边界、处理异常，并验收真实世界中的结果？</strong></p>
+<p>真正成熟的 Agent 服务或许应该是：</p>
+<p><strong>后台主动，前台克制；日常静默，关键时刻出现。</strong></p> </div> <!-- Post Epilogue with Author Signoff & Navigation --> <footer class="post-epilogue"> <p class="author-signature">
+— 写字的人，在灯下 · sunxie
+</p> <!-- Previous / Next Post Grid --> <div class="post-nav-grid"> <a class="post-nav-card" href="/posts/2026-07-18-agent-ecosystem-runtime-and-business-semantics/"> <div class="post-nav-dir">&lt; PREVIOUS (Sat, Jul 18, 2026)</div> <div class="post-nav-title">Agent 生态会形成统一基座吗</div> </a> <div class="post-nav-card" style="opacity: 0.4; text-align: right;"> <div class="post-nav-dir">NEXT &gt;</div> <div class="post-nav-title">已是最新一篇文章</div> </div> </div> <!-- Footer Actions --> <div class="post-footer-actions"> <a href="/posts/" style="text-decoration: underline; text-decoration-style: dotted;">
+&lt; ALL ESSAYS
+</a> <a href="#reading-progress" style="text-decoration: underline; text-decoration-style: dotted;">
+^ TOP
+</a> </div> </footer> </div> </article> <!-- Desktop Floating Sticky TOC --> <aside class="reading-aside" aria-label="文章目录"> <div class="toc-heading">// CONTENTS</div> <ul class="toc-list"> <li class="toc-item toc-item--depth-2"> <a class="toc-link" href="#传统产品的服务通常由用户主动启动"> 传统产品的服务，通常由用户主动启动 </a> </li><li class="toc-item toc-item--depth-2"> <a class="toc-link" href="#agent-的变化是从用户驱动转向状态驱动"> Agent 的变化，是从用户驱动转向状态驱动 </a> </li><li class="toc-item toc-item--depth-2"> <a class="toc-link" href="#主动服务不等于频繁打扰用户"> 主动服务不等于频繁打扰用户 </a> </li><li class="toc-item toc-item--depth-3"> <a class="toc-link" href="#无感完成"> 无感完成 </a> </li><li class="toc-item toc-item--depth-3"> <a class="toc-link" href="#简洁通知"> 简洁通知 </a> </li><li class="toc-item toc-item--depth-3"> <a class="toc-link" href="#关键确认"> 关键确认 </a> </li><li class="toc-item toc-item--depth-2"> <a class="toc-link" href="#agent-真正改变的是人与软件的劳动分工"> Agent 真正改变的，是人与软件的劳动分工 </a> </li><li class="toc-item toc-item--depth-3"> <a class="toc-link" href="#agent-负责"> Agent 负责 </a> </li><li class="toc-item toc-item--depth-3"> <a class="toc-link" href="#人负责"> 人负责 </a> </li><li class="toc-item toc-item--depth-2"> <a class="toc-link" href="#主动服务存在不同成熟层次"> 主动服务存在不同成熟层次 </a> </li><li class="toc-item toc-item--depth-3"> <a class="toc-link" href="#第一层请求响应"> 第一层：请求响应 </a> </li><li class="toc-item toc-item--depth-3"> <a class="toc-link" href="#第二层规则触发"> 第二层：规则触发 </a> </li><li class="toc-item toc-item--depth-3"> <a class="toc-link" href="#第三层语境判断"> 第三层：语境判断 </a> </li><li class="toc-item toc-item--depth-3"> <a class="toc-link" href="#第四层目标驱动的持续自治"> 第四层：目标驱动的持续自治 </a> </li><li class="toc-item toc-item--depth-2"> <a class="toc-link" href="#产品的基本单位可能从功能变成责任域"> 产品的基本单位，可能从“功能”变成“责任域” </a> </li><li class="toc-item toc-item--depth-2"> <a class="toc-link" href="#聊天框可能只是-agent-时代的命令行"> 聊天框可能只是 Agent 时代的命令行 </a> </li><li class="toc-item toc-item--depth-2"> <a class="toc-link" href="#静默服务为什么高度依赖-agent-runtime"> 静默服务为什么高度依赖 Agent Runtime </a> </li><li class="toc-item toc-item--depth-3"> <a class="toc-link" href="#持续状态"> 持续状态 </a> </li><li class="toc-item toc-item--depth-3"> <a class="toc-link" href="#事件感知"> 事件感知 </a> </li><li class="toc-item toc-item--depth-3"> <a class="toc-link" href="#风险分级"> 风险分级 </a> </li><li class="toc-item toc-item--depth-3"> <a class="toc-link" href="#可验证行动"> 可验证行动 </a> </li><li class="toc-item toc-item--depth-3"> <a class="toc-link" href="#恢复与回滚"> 恢复与回滚 </a> </li><li class="toc-item toc-item--depth-3"> <a class="toc-link" href="#trace-与责任"> Trace 与责任 </a> </li><li class="toc-item toc-item--depth-2"> <a class="toc-link" href="#主动服务需要一套新的产品契约"> 主动服务需要一套新的产品契约 </a> </li><li class="toc-item toc-item--depth-2"> <a class="toc-link" href="#runtime-与交互形态会共同演化"> Runtime 与交互形态会共同演化 </a> </li><li class="toc-item toc-item--depth-2"> <a class="toc-link" href="#agent-可能先改变服务后台再改变用户前台"> Agent 可能先改变服务后台，再改变用户前台 </a> </li><li class="toc-item toc-item--depth-3"> <a class="toc-link" href="#显性-agent"> 显性 Agent </a> </li><li class="toc-item toc-item--depth-3"> <a class="toc-link" href="#隐性-agent"> 隐性 Agent </a> </li><li class="toc-item toc-item--depth-2"> <a class="toc-link" href="#结语"> 结语 </a> </li> </ul> </aside> </div> <!-- Mobile Floating TOC Pill Button & Drawer -->  <button id="mobile-toc-toggle" class="mobile-toc-toggle-btn" type="button" aria-label="查看目录"> <span>✶</span> <span>CONTENTS</span> </button> <div id="mobile-toc-drawer" class="mobile-toc-drawer" aria-label="移动端目录抽屉"> <div class="mobile-toc-header"> <span>// TABLE OF CONTENTS</span> <button id="mobile-toc-close" class="mobile-toc-close-btn" type="button">[ CLOSE X ]</button> </div> <ul class="toc-list"> <li class="toc-item toc-item--depth-2" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#传统产品的服务通常由用户主动启动"> 传统产品的服务，通常由用户主动启动 </a> </li><li class="toc-item toc-item--depth-2" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#agent-的变化是从用户驱动转向状态驱动"> Agent 的变化，是从用户驱动转向状态驱动 </a> </li><li class="toc-item toc-item--depth-2" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#主动服务不等于频繁打扰用户"> 主动服务不等于频繁打扰用户 </a> </li><li class="toc-item toc-item--depth-3" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#无感完成"> 无感完成 </a> </li><li class="toc-item toc-item--depth-3" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#简洁通知"> 简洁通知 </a> </li><li class="toc-item toc-item--depth-3" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#关键确认"> 关键确认 </a> </li><li class="toc-item toc-item--depth-2" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#agent-真正改变的是人与软件的劳动分工"> Agent 真正改变的，是人与软件的劳动分工 </a> </li><li class="toc-item toc-item--depth-3" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#agent-负责"> Agent 负责 </a> </li><li class="toc-item toc-item--depth-3" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#人负责"> 人负责 </a> </li><li class="toc-item toc-item--depth-2" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#主动服务存在不同成熟层次"> 主动服务存在不同成熟层次 </a> </li><li class="toc-item toc-item--depth-3" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#第一层请求响应"> 第一层：请求响应 </a> </li><li class="toc-item toc-item--depth-3" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#第二层规则触发"> 第二层：规则触发 </a> </li><li class="toc-item toc-item--depth-3" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#第三层语境判断"> 第三层：语境判断 </a> </li><li class="toc-item toc-item--depth-3" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#第四层目标驱动的持续自治"> 第四层：目标驱动的持续自治 </a> </li><li class="toc-item toc-item--depth-2" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#产品的基本单位可能从功能变成责任域"> 产品的基本单位，可能从“功能”变成“责任域” </a> </li><li class="toc-item toc-item--depth-2" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#聊天框可能只是-agent-时代的命令行"> 聊天框可能只是 Agent 时代的命令行 </a> </li><li class="toc-item toc-item--depth-2" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#静默服务为什么高度依赖-agent-runtime"> 静默服务为什么高度依赖 Agent Runtime </a> </li><li class="toc-item toc-item--depth-3" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#持续状态"> 持续状态 </a> </li><li class="toc-item toc-item--depth-3" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#事件感知"> 事件感知 </a> </li><li class="toc-item toc-item--depth-3" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#风险分级"> 风险分级 </a> </li><li class="toc-item toc-item--depth-3" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#可验证行动"> 可验证行动 </a> </li><li class="toc-item toc-item--depth-3" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#恢复与回滚"> 恢复与回滚 </a> </li><li class="toc-item toc-item--depth-3" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#trace-与责任"> Trace 与责任 </a> </li><li class="toc-item toc-item--depth-2" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#主动服务需要一套新的产品契约"> 主动服务需要一套新的产品契约 </a> </li><li class="toc-item toc-item--depth-2" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#runtime-与交互形态会共同演化"> Runtime 与交互形态会共同演化 </a> </li><li class="toc-item toc-item--depth-2" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#agent-可能先改变服务后台再改变用户前台"> Agent 可能先改变服务后台，再改变用户前台 </a> </li><li class="toc-item toc-item--depth-3" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#显性-agent"> 显性 Agent </a> </li><li class="toc-item toc-item--depth-3" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#隐性-agent"> 隐性 Agent </a> </li><li class="toc-item toc-item--depth-2" style="margin-bottom: 8px;"> <a class="toc-link mobile-toc-link" href="#结语"> 结语 </a> </li> </ul> </div>  </main>  </div> <!-- Bottom Controls & Footer Bar --> <footer id="site-footer" class="site-footer-bar"> <span class="footer-copy">SUNXIE · BEIJING</span> <div class="bottom-controls"> <span class="lang-label" style="margin-right: 14px; opacity: 0.85; font-family: var(--mono-font); font-size: var(--text-ui);">ZH</span> <button id="theme-toggle" type="button" aria-label="Toggle color theme"><span class="value">AUTO</span></button> </div> </footer> </div> <!-- Runtime Client Scripts --> <script src="/static/htmx-bundle.min.js"></script> <script src="/static/purify.min.js"></script> <script src="/static/i18n.js"></script> <script src="/static/script.js"></script> <script src="/static/reading-enhancements.js"></script> </body> </html>
