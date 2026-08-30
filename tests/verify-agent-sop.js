@@ -1,13 +1,12 @@
 import { chromium } from 'playwright';
+import os from 'os';
 import path from 'path';
 import fs from 'fs';
-import { fileURLToPath } from 'url';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
-const OUT_DIR = '/home/peter/.gemini/antigravity-cli/brain/709ddf20-acad-42fd-828f-0cc25a9c14c0/custom_assets_run';
-if (!fs.existsSync(OUT_DIR)) fs.mkdirSync(OUT_DIR, { recursive: true });
+const OUT_DIR = process.env.SOP_OUTPUT_DIR
+  ? path.resolve(process.env.SOP_OUTPUT_DIR)
+  : path.join(os.tmpdir(), 'xie-blog-sop');
+fs.mkdirSync(OUT_DIR, { recursive: true });
 
 async function runSopVerification(baseUrl = 'http://localhost:3000') {
   console.log('🚀 [SOP Phase 3] 启动定制素材（远方灯塔 + 专属笔尖灯火 Logo）实机全矩阵断言验证...');

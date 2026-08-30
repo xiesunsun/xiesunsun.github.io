@@ -18,7 +18,7 @@ curl -s -f http://127.0.0.1:3000/ > /dev/null
 echo "✔ 本地服务响应正常 (HTTP 200)"
 
 echo "🔍 [Deploy] 4. 执行 SOP 自动化实机视觉全矩阵断言与截屏..."
-NODE_PATH=/home/peter/.npm/_npx/e41f203b7505f1fb/node_modules node tests/verify-agent-sop.js
+npm run test:sop
 
 echo "🎉 [Deploy] 部署与 SOP 校验全部完成！"
 echo "👉 公网访问已就绪: https://dev.sunxie.me"
