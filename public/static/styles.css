@@ -478,6 +478,13 @@ body:not(.theme-night):has(.content-page) .top-nav.has-overlap-backdrop .nav-lin
   color: rgba(255, 255, 255, 0.95);
 }
 
+/* The day scene is deliberately bright, so the hero copy needs its own
+   explicit ink color instead of inheriting the night-mode default. */
+body:not(.theme-night) .home-hero {
+  color: var(--color-text-day);
+  text-shadow: 0 1px 10px rgba(250, 249, 246, 0.72);
+}
+
 .home-hero-content {
   position: absolute;
   inset-inline: var(--frame-inline);
@@ -886,6 +893,29 @@ body:not(.theme-night) .nav-link::after {
   line-height: var(--leading-ui);
 }
 
+/* The home page is intentionally taller than the viewport now that it
+   exposes recent essays. Keep its reading controls in the viewport instead
+   of sending them below the article list. */
+body:has(.home-page) #site-footer {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+#site-footer::before {
+  content: "";
+  position: absolute;
+  inset: -28px 0 -1px;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(250, 249, 246, 0.86), rgba(250, 249, 246, 0));
+}
+
+.theme-night #site-footer::before {
+  background: linear-gradient(to top, rgba(26, 26, 26, 0.9), rgba(26, 26, 26, 0));
+}
+
 /* Bottom Controls */
 .bottom-controls {
   position: relative;
@@ -902,13 +932,17 @@ body:not(.theme-night) .nav-link::after {
   font-family: var(--mono-font);
   font-size: var(--text-ui);
   line-height: var(--leading-ui);
+  min-width: 5.2rem;
   padding: 6px 10px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
   cursor: pointer;
   transition: color 0.2s ease;
 }
 
 #theme-toggle:hover {
-  color: #fff;
+  color: inherit;
+  background: rgba(255, 255, 255, 0.12);
   cursor: pointer;
 }
 
