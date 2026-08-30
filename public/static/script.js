@@ -1,6 +1,10 @@
 // Shared UI runtime namespace, populated by the IIFEs below.
 window.__earendilUiRuntime = window.__earendilUiRuntime || {};
 
+function getMenuAriaLabel(isOpen) {
+  return isOpen ? 'Close menu' : 'Open menu';
+}
+
 // Site menu toggle (top-right navigation)
 (function() {
   var uiRuntime = window.__earendilUiRuntime;
@@ -86,8 +90,7 @@ window.__earendilUiRuntime = window.__earendilUiRuntime || {};
 
     if (triggerButton) {
       triggerButton.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-      var menuKey = isOpen ? 'common.aria.closeMenu' : 'common.aria.openMenu';
-      triggerButton.setAttribute('aria-label', window.i18n.t(menuKey));
+      triggerButton.setAttribute('aria-label', getMenuAriaLabel(isOpen));
     }
     syncMobileMenuState(menu);
     updateMenuOverlapBackdrop(menu);
@@ -186,19 +189,6 @@ window.__earendilUiRuntime = window.__earendilUiRuntime || {};
     updateMenuOverlapBackdrop(menu);
     scheduleMenuOverlapBackdropUpdate(menu);
   }
-
-  // Re-sync menu state when the active language changes, so the aria-label
-  // reflects the current open/close state in the new language.
-  window.addEventListener('languagechange', function() {
-    var menuList = document.querySelectorAll('[data-site-menu]');
-    menuList.forEach(function(navMenu) {
-      var triggerBtn = navMenu.querySelector('.menu-trigger-toggle');
-      if (!triggerBtn) return;
-      var open = navMenu.classList.contains('is-open');
-      var menuKey = open ? 'common.aria.closeMenu' : 'common.aria.openMenu';
-      triggerBtn.setAttribute('aria-label', window.i18n.t(menuKey));
-    });
-  });
 
   initSiteMenu();
   document.body.addEventListener('htmx:afterSettle', initSiteMenu);
@@ -345,7 +335,7 @@ window.__earendilUiRuntime = window.__earendilUiRuntime || {};
       setTimeout(function() {
         if (wrapper) wrapper.style.display = 'none';
         if (messageEl) {
-          showAnimatedMessage(window.i18n ? window.i18n.t('subscribe.subscribe.loading') : 'Storing at the speed of light');
+          showAnimatedMessage('Storing at the speed of light');
         }
       }, 250);
 
@@ -367,10 +357,10 @@ window.__earendilUiRuntime = window.__earendilUiRuntime || {};
         if (!payload || payload.ok !== true) {
           throw new Error('subscribe_failed');
         }
-        showAnimatedMessage(window.i18n ? window.i18n.t('subscribe.subscribe.success') : 'Welcome aboard');
+        showAnimatedMessage('Welcome aboard');
       })
       .catch(function() {
-        showAnimatedMessage(window.i18n ? window.i18n.t('subscribe.subscribe.error') : 'Something went wrong');
+        showAnimatedMessage('Something went wrong');
         setTimeout(function() {
           if (wrapper) {
             wrapper.style.display = '';
@@ -466,10 +456,6 @@ const LOGO_SVG_URL = (logo && logo.getAttribute('src')) || '/static/earendil-emb
 const THEME_STORAGE_KEY = 'earendil-theme-mode';
 const THEME_MODES = ['auto', 'night', 'day'];
 function getThemeLabel(mode) {
-  if (window.i18n) {
-    var keys = { auto: 'common.theme.auto', night: 'common.theme.dark', day: 'common.theme.light' };
-    return window.i18n.t(keys[mode] || keys.auto);
-  }
   var fallbacks = { auto: 'AUTO', night: 'DARK', day: 'LIGHT' };
   return fallbacks[mode] || fallbacks.auto;
 }
@@ -598,10 +584,7 @@ function updateThemeToggle() {
   } else {
     themeToggle.textContent = getThemeLabel(themeMode);
   }
-  const label = window.i18n && typeof window.i18n.t === 'function' 
-    ? window.i18n.t('common.aria.appearanceLabel', { state: getThemeLabel(themeMode) }) 
-    : 'Toggle appearance';
-  themeToggle.setAttribute('aria-label', label);
+  themeToggle.setAttribute('aria-label', `Appearance: ${getThemeLabel(themeMode)}`);
   applyThemePreference();
 }
 
@@ -621,10 +604,7 @@ themeToggle.addEventListener('click', () => {
   updateThemeToggle();
 });
 
-// Update theme toggle when language changes
-window.addEventListener('languagechange', updateThemeToggle);
-
-// Initial update (with fallback labels)
+// Initial update
 updateThemeToggle();
 
 // Enable CSS theme interpolation only after the initial preference is applied,
@@ -632,13 +612,6 @@ updateThemeToggle();
 requestAnimationFrame(() => {
   document.body.classList.add('theme-transition-ready');
 });
-
-// Update again once i18n is ready (with translated labels)
-if (window.i18n) {
-  window.i18n.onReady(updateThemeToggle);
-}
-
-
 
 // Keep in sync with --theme-transition-duration in styles.css.
 const THEME_FADE_DURATION = 900;

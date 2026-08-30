@@ -27,7 +27,7 @@ function formatDate(d: Date) {
           {posts.map((post) => (
             <li>
               <a href={`/posts/${post.id}/`}>
-                <time class="post-date" datetime={post.data.date.toISOString()} data-i18n-date>
+                <time class="post-date" datetime={post.data.date.toISOString()}>
                   {formatDate(post.data.date)}
                 </time>
                 <span class="post-name">{post.data.title}</span>

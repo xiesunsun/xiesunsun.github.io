@@ -419,17 +419,17 @@ body:has(.content-page) .center-logo {
   z-index: 200;
 }
 
-body:not(.theme-night):has(.content-page) :is(.nav-link, .menu-label, #site-footer, #theme-toggle, #lang-toggle) {
+body:not(.theme-night):has(.content-page) :is(.nav-link, .menu-label, #site-footer, #theme-toggle) {
   color: var(--color-text-day);
   text-shadow: none;
 }
 
-body.theme-night:has(.content-page) :is(.nav-link, .menu-label, #site-footer, #theme-toggle, #lang-toggle) {
+body.theme-night:has(.content-page) :is(.nav-link, .menu-label, #site-footer, #theme-toggle) {
   color: #fff;
   text-shadow: none;
 }
 
-html :is(.nav-link, .menu-label, #site-footer, #theme-toggle, #lang-toggle) {
+html :is(.nav-link, .menu-label, #site-footer, #theme-toggle) {
   transition-duration: 0.52s;
   transition-timing-function: ease;
 }
@@ -454,13 +454,13 @@ body:not(.theme-night) .main-logo {
   filter: url('#logo-day-color');
 }
 
-body:not(.theme-night) :is(.nav-link, .menu-label, #site-footer, #theme-toggle, #lang-toggle) {
+body:not(.theme-night) :is(.nav-link, .menu-label, #site-footer, #theme-toggle) {
   color: var(--color-text-day);
   text-shadow: none;
 }
 
 body:not(.theme-night) .menu-trigger-toggle,
-body:not(.theme-night) :is(.nav-link, .menu-trigger-toggle, #theme-toggle, #lang-toggle):hover {
+body:not(.theme-night) :is(.nav-link, .menu-trigger-toggle, #theme-toggle):hover {
   color: var(--color-text-day);
 }
 
@@ -922,135 +922,6 @@ body:not(.theme-night) .nav-link::after {
 
 #theme-toggle .value {
   margin-inline-start: 0.15em;
-}
-
-/* Language Picker */
-.lang-picker {
-  position: relative;
-  z-index: 220;
-  pointer-events: auto;
-}
-
-#lang-toggle {
-  border: 0;
-  background: none;
-  color: rgba(255, 255, 255, 0.95);
-  font-family: var(--mono-font);
-  font-size: var(--text-ui);
-  line-height: var(--leading-ui);
-  padding: 6px 10px;
-  cursor: pointer;
-  transition: color 0.2s ease;
-  position: relative;
-  z-index: 221;
-  pointer-events: auto;
-}
-
-#lang-toggle:hover {
-  color: #fff;
-  cursor: pointer;
-}
-
-.theme-night #lang-toggle {
-  cursor: pointer;
-}
-
-.theme-night #lang-toggle:hover {
-  cursor: pointer;
-}
-
-/* ==========================================================================
-   LAYER 210: Dropdowns
-   ========================================================================== */
-
-.lang-menu {
-  position: absolute;
-  bottom: 100%;
-  right: 0;
-  margin-bottom: 8px;
-  z-index: 230;
-  background: rgba(30, 30, 30, 0.95);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 4px;
-  list-style: none;
-  padding: 6px 0;
-  min-width: 160px;
-  max-height: 320px;
-  overflow-y: auto;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-  opacity: 0;
-  transform: translateY(8px);
-  transition: opacity 0.2s ease, transform 0.2s ease;
-  pointer-events: none;
-}
-
-.lang-menu:not([hidden]) {
-  opacity: 1;
-  transform: translateY(0);
-  pointer-events: auto;
-}
-
-.lang-menu::-webkit-scrollbar {
-  width: 6px;
-}
-
-.lang-menu::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.lang-menu::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.2);
-  border-radius: 3px;
-}
-
-.lang-menu li {
-  padding: 0;
-  margin: 0;
-}
-
-.lang-menu button {
-  width: 100%;
-  border: 0;
-  background: none;
-  color: rgba(255, 255, 255, 0.8);
-  font-family: var(--mono-font);
-  font-size: var(--text-ui);
-  line-height: 1.4;
-  padding: 8px 16px;
-  text-align: start;
-  cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 1.2em auto;
-  align-items: center;
-  column-gap: 12px;
-}
-
-.lang-menu button:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: rgba(255, 255, 255, 1);
-}
-
-.lang-menu button[aria-selected="true"] {
-  color: rgba(255, 255, 255, 1);
-}
-
-.lang-menu .lang-check {
-  width: 1.2em;
-  text-align: center;
-  font-size: var(--font-size-xs);
-  opacity: 0;
-}
-
-.lang-menu button[aria-selected="true"] .lang-check {
-  opacity: 0.7;
-}
-
-.lang-menu .lang-code {
-  opacity: 0.5;
-  font-size: var(--font-size-xs);
-  text-transform: uppercase;
 }
 
 /* ==========================================================================
@@ -2113,13 +1984,8 @@ body:not(.theme-night) .page--values .disclosure-summary::after {
     flex-wrap: wrap;
   }
 
-  #lang-toggle,
   #theme-toggle {
     padding: 6px 6px;
-  }
-
-  .lang-menu {
-    min-width: 140px;
   }
 
   .posts-list .post-name {
