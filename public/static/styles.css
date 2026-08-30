@@ -903,19 +903,6 @@ body:has(.home-page) #site-footer {
   left: 0;
 }
 
-#site-footer::before {
-  content: "";
-  position: absolute;
-  inset: -28px 0 -1px;
-  z-index: -1;
-  pointer-events: none;
-  background: linear-gradient(to top, rgba(250, 249, 246, 0.86), rgba(250, 249, 246, 0));
-}
-
-.theme-night #site-footer::before {
-  background: linear-gradient(to top, rgba(26, 26, 26, 0.9), rgba(26, 26, 26, 0));
-}
-
 /* Bottom Controls */
 .bottom-controls {
   position: relative;
