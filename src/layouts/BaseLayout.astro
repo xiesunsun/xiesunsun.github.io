@@ -3,14 +3,12 @@ interface Props {
   title?: string;
   description?: string;
   pageType?: 'home' | 'corner-logo' | '404';
-  skipIntro?: boolean;
 }
 
 const {
   title = "xie'blog",
   description = "写字的人，在灯下。探索 AI Agent、Context Engineering 与代码工程的演进边界。",
   pageType = "corner-logo",
-  skipIntro = false,
 } = Astro.props;
 ---
 
@@ -52,19 +50,9 @@ const {
   <link rel="alternate" type="application/atom+xml" title="xie'blog Feed" href="/posts/feed.atom">
   <link rel="alternate" type="text/plain" title="LLMs overview" href="/llms.txt">
 </head>
-<body hx-boost="true" hx-ext="head-support" hx-select="div.page" hx-target="div.page" hx-swap="outerHTML swap:220ms" class={skipIntro ? "skip-intro" : ""}>
+<body hx-boost="true" hx-ext="head-support" hx-select="div.page" hx-target="div.page" hx-swap="outerHTML swap:220ms">
   <!-- Top Reading Progress Bar -->
   <div id="reading-progress" aria-hidden="true"></div>
-
-  <!-- SVG Filter for Dynamic Day/Night Logo Coloration -->
-  <svg class="svg-definitions" width="0" height="0" aria-hidden="true" focusable="false">
-    <defs>
-      <filter id="logo-day-color" color-interpolation-filters="sRGB">
-        <feFlood flood-color="var(--color-text-day)" result="day-color"></feFlood>
-        <feComposite in="day-color" in2="SourceAlpha" operator="in"></feComposite>
-      </filter>
-    </defs>
-  </svg>
 
   <!-- WebGL Background Canvas -->
   <canvas id="canvas"></canvas>
@@ -72,10 +60,6 @@ const {
   <!-- Shared Site Frame -->
   <div class="site-frame">
     <header class="site-header">
-      <a href="/" class="center-logo" dir="ltr" aria-label="Home">
-        <img class="main-logo" id="logo" src="/static/earendil-emblem.svg" alt="xie'blog Emblem">
-      </a>
-
       <nav class="top-nav" dir="ltr" data-site-menu aria-label="Primary navigation">
         <div class="menu-trigger">
           <button class="menu-trigger-toggle" type="button" aria-expanded="false" aria-controls="site-menu-links" aria-label="Open menu">

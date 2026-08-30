@@ -1484,10 +1484,12 @@ window.addEventListener('resize', resize);
 resize();
 setupLogoTexture();
 // Recalculate logo reflection placement once the logo image has its intrinsic dimensions
-if (logo.complete) {
-  updateLogoPlacement();
-} else {
-  logo.addEventListener('load', updateLogoPlacement);
+if (logo) {
+  if (logo.complete) {
+    updateLogoPlacement();
+  } else {
+    logo.addEventListener('load', updateLogoPlacement);
+  }
 }
 
 // FPS tracking
@@ -1819,27 +1821,5 @@ function render(time) {
 }
 
 requestAnimationFrame(render);
-
-// Logo fade-in animation (skip if not on home page)
-if (document.body.classList.contains('skip-intro')) {
-  // Non-home page: show immediately
-  document.body.classList.add('loaded');
-} else {
-  // Home page: fade in
-  setTimeout(() => {
-    const fadeDuration = LOGO_FADE_DURATION / 1000;
-    logo.style.transition = `opacity ${fadeDuration}s ease`;
-    logo.style.opacity = `${LOGO_FADE_TARGET}`;
-    const logoLinks = document.querySelector('.logo-links');
-    if (logoLinks) {
-      logoLinks.style.transition = `opacity ${fadeDuration}s ease`;
-      logoLinks.style.opacity = `${LOGO_FADE_TARGET}`;
-    }
-    // Mark body as loaded so HTMX swaps don't restart animation
-    setTimeout(() => {
-      document.body.classList.add('loaded');
-    }, fadeDuration * 1000);
-  }, LOGO_FADE_DELAY);
-}
 
 })();

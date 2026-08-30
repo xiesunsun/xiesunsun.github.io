@@ -4,7 +4,7 @@
 /* ==========================================================================
    Z-INDEX LAYERS
    0   - Canvas background
-   10  - Center logo (behind page content)
+   10  - Ambient scene layer
    100 - Page content
    200 - Chrome (nav, footer, controls)
    210 - Dropdowns (lang menu)
@@ -109,12 +109,6 @@ body {
   background: #1a1a1a;
 }
 
-.svg-definitions {
-  position: absolute;
-  overflow: hidden;
-  pointer-events: none;
-}
-
 a {
   cursor: pointer;
 }
@@ -209,51 +203,6 @@ canvas.shader-ready {
 .site-header > .top-nav,
 .site-footer-bar > .bottom-controls {
   margin-left: auto;
-}
-
-/* ==========================================================================
-   LAYER 10: Center Logo
-   ========================================================================== */
-
-.center-logo {
-  position: fixed;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 10;
-  display: block;
-  text-decoration: none;
-}
-
-.main-logo {
-  display: block;
-  /* The centered lockup used to be wider than the emblem. Preserve roughly
-     the same visual height now that every page uses the emblem-only asset. */
-  width: 125px;
-  max-width: 27vw;
-  opacity: 0;
-  transition: opacity 0.35s ease, filter 0.48s ease;
-}
-
-.loaded .main-logo,
-.skip-intro .main-logo {
-  opacity: 0.85;
-}
-
-body:has(.page[data-page-type="home"]) .center-logo,
-body:has(.page[data-page-type="corner-logo"]) .center-logo {
-  position: static;
-  transform: none;
-  flex: 0 0 auto;
-  /* Optical exception: center the tall emblem on the first navigation row. */
-  margin-block-start: -35px;
-}
-
-body:has(.page[data-page-type="home"]) .main-logo,
-body:has(.page[data-page-type="corner-logo"]) .main-logo {
-  /* The emblem SVG has a tight viewBox, so its visible edge is the frame edge. */
-  width: 32px;
-  max-width: none;
 }
 
 /* ==========================================================================
@@ -415,10 +364,6 @@ body.theme-transition-ready .content-page {
   }
 }
 
-body:has(.content-page) .center-logo {
-  z-index: 200;
-}
-
 body:not(.theme-night):has(.content-page) :is(.nav-link, .menu-label, #site-footer, #theme-toggle) {
   color: var(--color-text-day);
   text-shadow: none;
@@ -448,10 +393,6 @@ body.theme-night:has(.content-page) {
 
 body.theme-night:has(.content-page) :is(a, button, summary) {
   cursor: pointer;
-}
-
-body:not(.theme-night) .main-logo {
-  filter: url('#logo-day-color');
 }
 
 body:not(.theme-night) :is(.nav-link, .menu-label, #site-footer, #theme-toggle) {
@@ -1919,24 +1860,6 @@ body:not(.theme-night) .page--values .disclosure-summary::after {
   .home-latest {
     padding-block: 68px 150px;
   }
-
-
-  .main-logo {
-    width: 88px;
-    max-width: 19vw;
-  }
-
-  body:has(.page[data-page-type="home"]) .center-logo,
-  body:has(.page[data-page-type="corner-logo"]) .center-logo {
-    margin-block-start: -10px;
-  }
-
-  body:has(.page[data-page-type="home"]) .main-logo,
-  body:has(.page[data-page-type="corner-logo"]) .main-logo {
-    width: 22px;
-    max-width: none;
-  }
-
 
   @keyframes mobileMenuPanelIn {
     from {
