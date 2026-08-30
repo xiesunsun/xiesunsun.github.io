@@ -1,13 +1,83 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const posts = await getCollection('posts');
+posts.sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
+const latestPosts = posts.slice(0, 3);
+
+function formatDate(d: Date) {
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
 ---
 
 <BaseLayout title="写字的人，在灯下。 | xie'blog" pageType="home" skipIntro={false}>
-  <section class="home-hero" aria-label="Hero">
-    <p class="home-hero-text">
-      写字的人，在<span style="border-bottom: 1px dotted currentColor; padding-bottom: 2px;">灯下</span>。<br>
-      <span class="home-hero-open-clause">探索 <a class="home-hero-open" href="/posts/">AI Agent</a>、Context 与系统工程，</span>
-      <span class="home-hero-tail-clause">记录思考与<a class="home-hero-link" href="/about/">真实演进</a>。</span>
-    </p>
-  </section>
+  <main class="home-page" aria-labelledby="home-title">
+    <section class="home-hero" aria-labelledby="home-title">
+      <div class="home-hero-content">
+        <h1 class="home-hero-title" id="home-title">
+          写字的人，在<span>灯下</span>。
+        </h1>
+        <p class="home-hero-description">
+          探索 AI Agent、Context 与系统工程，记录思考与真实演进。
+        </p>
+        <nav class="home-hero-actions" aria-label="开始探索">
+          <a class="home-action home-action-primary" href="/posts/">
+            开始阅读 <span aria-hidden="true">→</span>
+          </a>
+          <a class="home-action" href="/about/">
+            关于这个博客 <span aria-hidden="true">↗</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="home-latest" aria-labelledby="latest-title">
+      <div class="home-latest-inner">
+        <header class="home-latest-header">
+          <div>
+            <p class="home-section-kicker">// LATEST ESSAYS</p>
+            <h2 id="latest-title">最近写了什么</h2>
+          </div>
+          <a class="home-view-all" href="/posts/">
+            全部文章 ({posts.length}) <span aria-hidden="true">→</span>
+          </a>
+        </header>
+
+        <ol class="home-posts">
+          {latestPosts.map((post, index) => (
+            <li>
+              <a class="home-post-link" href={`/posts/${post.id}/`}>
+                <span class="home-post-number" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <span class="home-post-copy">
+                  <span class="home-post-meta">
+                    <time datetime={post.data.date.toISOString()} data-i18n-date>
+                      {formatDate(post.data.date)}
+                    </time>
+                    <span aria-hidden="true">·</span>
+                    <span>{post.data.categories[0] || 'ESSAY'}</span>
+                  </span>
+                  <span class="home-post-title">{post.data.title}</span>
+                  {post.data.excerpt && (
+                    <span class="home-post-excerpt">{post.data.excerpt}</span>
+                  )}
+                </span>
+                <span class="home-post-arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+
+        <footer class="home-latest-footer">
+          <span>持续记录 AI Agent 与系统工程</span>
+          <a href="/posts/feed.atom">订阅 RSS/ATOM</a>
+        </footer>
+      </div>
+    </section>
+  </main>
 </BaseLayout>
