@@ -46,13 +46,13 @@ Manus 曾总结过六条 Context Engineering 原则：围绕 KV Cache 设计；M
 
 Agent 的调用方式天然会放大 Prefill。
 
-一次普通聊天可能只有几轮请求。Agent 则会带着一份越来越长的 History，反复调用同一个模型。第 \(t\) 轮和第 \(t+1\) 轮之间，新增内容可能只有刚执行完的一小段 Tool Result：
+一次普通聊天可能只有几轮请求。Agent 则会带着一份越来越长的 History，反复调用同一个模型。第 $t$ 轮和第 $t+1$ 轮之间，新增内容可能只有刚执行完的一小段 Tool Result：
 
 $$
 C_{t+1}=C_t+\Delta_t
 $$
 
-真正大的部分，是那个一遍遍出现的 \(C_t\)。
+真正大的部分，是那个一遍遍出现的 $C_t$。
 
 这也是 KV Cache 对 Agent 尤其重要的原因。只要上一轮 Prompt 是下一轮 Prompt 的精确前缀，推理服务就有机会复用已经完成的计算。Codex 的工程博客甚至把这一点写进了 Agent Loop 的设计原则：旧 Prompt 被刻意保持为新 Prompt 的 exact prefix；静态内容放前面，可变内容追加到后面。OpenAI 还列出了一些真实踩过的坑——中途改变 Tool List、Model、Sandbox Configuration、Approval Mode、Working Directory，都可能造成 Cache Miss；早期 MCP 支持甚至曾因为工具枚举顺序不稳定而破坏缓存。
 
@@ -242,7 +242,7 @@ Manus 的最后一条原则有些不同。
 
 Agent Loop 天然会制造自己的 Few-shot Dataset。
 
-第 \(t\) 轮，模型产生：
+第 $t$ 轮，模型产生：
 
 $$
 A_t
@@ -363,11 +363,11 @@ C_t
 A_t
 $$
 
-\(S_t\) 是 Agent 真实拥有的状态。
+$S_t$ 是 Agent 真实拥有的状态。
 
-\(C_t\) 是 Harness 从这些状态中为模型构造出的工作上下文。
+$C_t$ 是 Harness 从这些状态中为模型构造出的工作上下文。
 
-模型最终做出的 Action，并不只取决于参数 \(\theta\)，也取决于 Harness 如何完成这次投影。
+模型最终做出的 Action，并不只取决于参数 $\theta$，也取决于 Harness 如何完成这次投影。
 
 前面的几个问题也可以重新放到这张图里看。
 
