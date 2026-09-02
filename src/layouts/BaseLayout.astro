@@ -47,6 +47,29 @@ const {
   <link rel="preload" href="/static/paper.png" as="image">
   <link rel="preload" href="/static/paper-dark.png" as="image">
 
+  <!-- Apply the saved preference (AUTO by default) before the first paint. -->
+  <script is:inline>
+    (() => {
+      const storageKey = 'earendil-theme-mode';
+      const modes = ['auto', 'night', 'day'];
+      let mode = 'auto';
+
+      try {
+        const stored = window.localStorage.getItem(storageKey);
+        if (modes.includes(stored)) mode = stored;
+      } catch (_) {
+        // The runtime script will fall back to AUTO if storage is unavailable.
+      }
+
+      const followsSystem = mode === 'auto';
+      const isNight = mode === 'night' || (
+        followsSystem && window.matchMedia('(prefers-color-scheme: dark)').matches
+      );
+
+      if (isNight) document.documentElement.classList.add('theme-night');
+    })();
+  </script>
+
   <link rel="icon" type="image/svg+xml" href="/static/favicon/square.svg">
   <link rel="icon" type="image/x-icon" href="/static/favicon/favicon.ico">
   <link rel="alternate" type="application/atom+xml" title="xie'blog Feed" href="/posts/feed.atom">

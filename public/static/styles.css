@@ -13,6 +13,7 @@
 * { margin: 0; padding: 0; }
 
 :root {
+  color-scheme: light;
   --mono-font: 'Departure Mono', 'SFMono-Regular', ui-monospace, monospace;
   --serif-font: 'PlantinNow', 'Plantin MT Pro', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', Georgia, serif;
 
@@ -107,6 +108,10 @@ body {
 
 .theme-night, .theme-night body {
   background: #1a1a1a;
+}
+
+:root.theme-night {
+  color-scheme: dark;
 }
 
 a {

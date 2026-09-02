@@ -573,6 +573,7 @@ function getNightPreference() {
 
 function applyThemePreference() {
   const isNight = getNightPreference();
+  document.documentElement.classList.toggle('theme-night', isNight);
   document.body.classList.toggle('theme-night', isNight);
 }
 
