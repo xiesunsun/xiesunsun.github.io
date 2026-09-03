@@ -149,22 +149,29 @@ function formatDate(d: Date) {
         </div>
       </article>
 
-      <!-- Desktop Floating Sticky TOC -->
+      <!-- Desktop Floating Sticky TOC with Apple-style Rail -->
       {toc.length > 0 && (
         <aside class="reading-aside" aria-label="文章目录">
           <div class="toc-heading">// CONTENTS</div>
-          <ul class="toc-list">
-            {toc.map((h) => (
-              <li class={`toc-item toc-item--depth-${h.depth}`}>
-                <a class="toc-link" href={`#${h.slug}`}>
-                  {h.text}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <div class="toc-container">
+            <div class="toc-rail" aria-hidden="true"></div>
+            <div class="toc-indicator" aria-hidden="true"></div>
+            <ul class="toc-list">
+              {toc.map((h) => (
+                <li class={`toc-item toc-item--depth-${h.depth}`}>
+                  <a class="toc-link" href={`#${h.slug}`}>
+                    {h.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </aside>
       )}
     </div>
+
+    <!-- Fullscreen Image Zoom Lightbox Overlay -->
+    <div id="image-zoom-overlay" class="image-zoom-overlay" aria-hidden="true" role="dialog" aria-label="图片放大预览"></div>
 
     <!-- Mobile Floating TOC Pill Button & Drawer -->
     {toc.length > 0 && (

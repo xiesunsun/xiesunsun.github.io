@@ -1,10 +1,13 @@
 /**
  * Reading Enhancements for xie'blog
- * - Scroll progress bar
- * - Robust ScrollSpy for Table of Contents (TOC)
- * - One-click code copy button with clipboard fallback
- * - Mobile TOC drawer toggle & scroll auto-fade
- * - Lifecycle cleanup on HTMX swaps
+ * Inspired by Apple Human Interface Guidelines & Safari Reader
+ * - Smooth Reading Progress Bar
+ * - Apple-style Table of Contents (TOC) with Smooth Tracking Indicator Rail
+ * - Scroll-direction Aware Distraction-free Reading Immersion
+ * - Native Click-to-Zoom Lightbox for Technical Diagrams & Images
+ * - Code Block Enhancements (Copy & Horizontal Scroll Hint)
+ * - Mobile TOC Drawer & Pill Controls
+ * - Full HTMX Page Transition & Lifecycle Cleanups
  */
 
 (function () {
@@ -68,17 +71,19 @@
     activeCleanups.push(() => window.removeEventListener('scroll', updateProgress));
     updateProgress();
 
-    // 2. ScrollSpy for TOC (Desktop & Mobile)
+    // 2. ScrollSpy & Apple-style Smooth Indicator Rail for TOC
     const headings = Array.from(document.querySelectorAll('.letter-body h2, .letter-body h3'));
     const tocLinks = Array.from(document.querySelectorAll('.toc-link'));
     const tocAside = document.querySelector('.reading-aside');
+    const tocIndicator = document.querySelector('.toc-indicator');
+    const tocContainer = document.querySelector('.toc-container');
 
     if (headings.length > 0 && tocLinks.length > 0) {
       let scrollSpyTicking = false;
 
       function updateScrollSpy() {
         scrollSpyTicking = false;
-        const scrollOffset = 130; // Clearance for fixed top navigation
+        const scrollOffset = 130;
         let currentHeading = headings[0];
 
         for (let i = 0; i < headings.length; i++) {
@@ -92,20 +97,37 @@
 
         if (currentHeading) {
           const id = currentHeading.getAttribute('id');
+          let activeDesktopLink = null;
+
           tocLinks.forEach(link => {
             const href = link.getAttribute('href');
             const isActive = href === `#${id}`;
             link.classList.toggle('active', isActive);
 
-            // Auto scroll active TOC item into view inside desktop aside
-            if (isActive && tocAside && !link.classList.contains('mobile-toc-link')) {
-              const asideRect = tocAside.getBoundingClientRect();
-              const linkRect = link.getBoundingClientRect();
-              if (linkRect.top < asideRect.top || linkRect.bottom > asideRect.bottom) {
-                link.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+            if (isActive && !link.classList.contains('mobile-toc-link')) {
+              activeDesktopLink = link;
+              // Auto-scroll within aside if TOC is long
+              if (tocAside) {
+                const asideRect = tocAside.getBoundingClientRect();
+                const linkRect = link.getBoundingClientRect();
+                if (linkRect.top < asideRect.top || linkRect.bottom > asideRect.bottom) {
+                  link.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+                }
               }
             }
           });
+
+          // Update Apple-style Indicator Rail position
+          if (tocIndicator && tocContainer && activeDesktopLink) {
+            const containerRect = tocContainer.getBoundingClientRect();
+            const linkRect = activeDesktopLink.getBoundingClientRect();
+            const relativeTop = linkRect.top - containerRect.top;
+            const height = linkRect.height;
+
+            tocIndicator.style.transform = `translateY(${relativeTop}px)`;
+            tocIndicator.style.height = `${height}px`;
+            tocIndicator.style.opacity = '1';
+          }
         }
       }
 
@@ -121,7 +143,39 @@
       updateScrollSpy();
     }
 
-    // 3. Code Blocks Copy Interaction
+    // 3. Scroll-direction Aware Distraction-free Reading Immersion
+    let lastScrollY = window.scrollY;
+    let immersionTicking = false;
+
+    function handleImmersionScroll() {
+      immersionTicking = false;
+      const currentY = window.scrollY;
+      const delta = currentY - lastScrollY;
+
+      // Downward reading scroll in prose -> softly fade non-reading chrome
+      if (currentY > 160 && delta > 6) {
+        document.body.classList.add('reading-focus-active');
+      } else if (delta < -8 || currentY < 100) {
+        // Upward scroll or return to top -> restore chrome immediately
+        document.body.classList.remove('reading-focus-active');
+      }
+      lastScrollY = currentY;
+    }
+
+    function onScrollImmersion() {
+      if (!immersionTicking) {
+        requestAnimationFrame(handleImmersionScroll);
+        immersionTicking = true;
+      }
+    }
+
+    window.addEventListener('scroll', onScrollImmersion, { passive: true });
+    activeCleanups.push(() => {
+      window.removeEventListener('scroll', onScrollImmersion);
+      document.body.classList.remove('reading-focus-active');
+    });
+
+    // 4. Code Blocks (Copy & Horizontal Scroll Gradient Hint)
     const preBlocks = document.querySelectorAll('.letter-body pre');
     preBlocks.forEach((pre) => {
       if (pre.dataset.hasCopyBtn) return;
@@ -152,6 +206,7 @@
 
       wrapper.insertBefore(header, pre);
 
+      // Copy Action
       const copyBtn = header.querySelector('.code-copy-btn');
       copyBtn.addEventListener('click', async () => {
         const text = code ? code.innerText : pre.innerText;
@@ -174,9 +229,59 @@
           }, 2000);
         }
       });
+
+      // Horizontal Scroll Hint
+      function checkOverflow() {
+        const hasOverflow = pre.scrollWidth > pre.clientWidth + 4;
+        wrapper.classList.toggle('has-overflow', hasOverflow);
+      }
+      checkOverflow();
+      window.addEventListener('resize', checkOverflow, { passive: true });
+      activeCleanups.push(() => window.removeEventListener('resize', checkOverflow));
+
+      pre.addEventListener('scroll', () => {
+        const atEnd = pre.scrollLeft + pre.clientWidth >= pre.scrollWidth - 6;
+        wrapper.classList.toggle('scrolled-end', atEnd);
+      }, { passive: true });
     });
 
-    // 4. Mobile TOC Drawer & Scroll Auto-Fade
+    // 5. Native Click-to-Zoom Lightbox for Prose Images
+    const zoomOverlay = document.getElementById('image-zoom-overlay');
+    const proseImages = document.querySelectorAll('.letter-body img');
+
+    if (zoomOverlay && proseImages.length > 0) {
+      function closeZoom() {
+        zoomOverlay.classList.remove('active');
+        setTimeout(() => {
+          zoomOverlay.innerHTML = '';
+        }, 260);
+      }
+
+      proseImages.forEach((img) => {
+        img.addEventListener('click', (e) => {
+          e.stopPropagation();
+          zoomOverlay.innerHTML = `<img src="${img.src}" alt="${img.alt || '放大图示'}" />`;
+          requestAnimationFrame(() => {
+            zoomOverlay.classList.add('active');
+          });
+        });
+      });
+
+      zoomOverlay.addEventListener('click', closeZoom);
+      window.addEventListener('scroll', () => {
+        if (zoomOverlay.classList.contains('active')) closeZoom();
+      }, { passive: true });
+
+      function onZoomKeyDown(e) {
+        if (e.key === 'Escape' && zoomOverlay.classList.contains('active')) {
+          closeZoom();
+        }
+      }
+      document.addEventListener('keydown', onZoomKeyDown);
+      activeCleanups.push(() => document.removeEventListener('keydown', onZoomKeyDown));
+    }
+
+    // 6. Mobile TOC Drawer & Scroll Auto-Fade
     const mobileTocToggle = document.getElementById('mobile-toc-toggle');
     const mobileTocDrawer = document.getElementById('mobile-toc-drawer');
     const mobileTocClose = document.getElementById('mobile-toc-close');
@@ -190,7 +295,6 @@
       if (mobileTocClose) mobileTocClose.addEventListener('click', closeDrawer);
       mobileTocLinks.forEach(link => link.addEventListener('click', closeDrawer));
 
-      // Close on Escape key
       function onKeyDownDrawer(e) {
         if (e.key === 'Escape' && mobileTocDrawer.classList.contains('open')) {
           closeDrawer();
@@ -199,18 +303,17 @@
       document.addEventListener('keydown', onKeyDownDrawer);
       activeCleanups.push(() => document.removeEventListener('keydown', onKeyDownDrawer));
 
-      // Scroll-aware auto-fade for mobile TOC pill
       let scrollFadeTimer = null;
-      let lastY = window.scrollY;
+      let lastMobileY = window.scrollY;
 
       function onScrollMobileToc() {
         const currentY = window.scrollY;
-        if (currentY > 150 && currentY > lastY) {
+        if (currentY > 150 && currentY > lastMobileY) {
           mobileTocToggle.classList.add('is-scrolling');
         } else {
           mobileTocToggle.classList.remove('is-scrolling');
         }
-        lastY = currentY;
+        lastMobileY = currentY;
 
         clearTimeout(scrollFadeTimer);
         scrollFadeTimer = setTimeout(() => {
@@ -229,6 +332,5 @@
     initReadingEnhancements();
   }
 
-  // Support HTMX swaps
   document.addEventListener('htmx:afterSwap', initReadingEnhancements);
 })();

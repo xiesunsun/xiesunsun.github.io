@@ -59,6 +59,23 @@
   --frame-chrome-fade: 40px;
   --chrome-surface: 250, 249, 246;
   --color-text-day: #353431;
+  --color-text: #353431;
+}
+
+html.theme-night,
+body.theme-night {
+  --color-text: #e5e3de;
+}
+
+/* Reading Immersion Mode (Apple HIG Unobtrusive UI) */
+body.reading-focus-active .top-nav {
+  opacity: 0.22;
+  transition: opacity 0.3s ease;
+}
+
+body.reading-focus-active .top-nav:hover,
+body.reading-focus-active .top-nav:focus-within {
+  opacity: 1;
 }
 
 @property --page-veil-r {
@@ -313,7 +330,7 @@ body.content-page-swap .page.htmx-settling .content-surface {
   --page-veil-r: 46;
   --page-veil-g: 45;
   --page-veil-b: 43;
-  color: #fff;
+  color: #e5e3de;
 }
 
 /* Theme changes use the same 900ms smoothstep as the WebGL background. The
