@@ -27,15 +27,32 @@ function getMenuAriaLabel(isOpen) {
       return;
     }
 
-    var pageSurface = document.querySelector('.content-page .content-surface');
-    if (!pageSurface) {
+    var isMobile = window.matchMedia('(max-width: 800px)').matches;
+    if (isMobile) {
       menu.classList.remove('has-overlap-backdrop');
       return;
     }
 
+    // On content pages or when scrolled, always protect against collision with TOC/text
+    var isContentPage = document.querySelector('.content-page') !== null;
+    if (isContentPage) {
+      menu.classList.add('has-overlap-backdrop');
+      return;
+    }
+
     var menuRect = menu.getBoundingClientRect();
-    var surfaceRect = pageSurface.getBoundingClientRect();
-    var shouldShowBackdrop = rectanglesOverlap(menuRect, surfaceRect, 1);
+    var targets = document.querySelectorAll(
+      '.content-surface, .reading-aside, .home-latest, .posts-list, main'
+    );
+
+    var shouldShowBackdrop = false;
+    for (var i = 0; i < targets.length; i++) {
+      var targetRect = targets[i].getBoundingClientRect();
+      if (rectanglesOverlap(menuRect, targetRect, 1)) {
+        shouldShowBackdrop = true;
+        break;
+      }
+    }
     menu.classList.toggle('has-overlap-backdrop', shouldShowBackdrop);
   }
 
@@ -135,10 +152,9 @@ function getMenuAriaLabel(isOpen) {
         link.addEventListener('click', closeMenuOnMobile);
       });
 
-      if (!menuRuntime.mobileMenuKeyboardBound) {
-        menuRuntime.mobileMenuKeyboardBound = true;
+      if (!menuRuntime.menuKeyboardBound) {
+        menuRuntime.menuKeyboardBound = true;
         document.addEventListener('keydown', function(event) {
-          if (!window.matchMedia('(max-width: 800px)').matches) return;
           var navMenu = document.querySelector('[data-site-menu].is-open');
           if (!navMenu) return;
 
@@ -168,6 +184,15 @@ function getMenuAriaLabel(isOpen) {
             first.focus();
           }
         });
+
+        // Click outside on desktop to collapse menu
+        document.addEventListener('click', function(event) {
+          var navMenu = document.querySelector('[data-site-menu].is-open');
+          if (!navMenu) return;
+          if (!navMenu.contains(event.target)) {
+            setMenuExpanded(navMenu, false);
+          }
+        });
       }
 
       if (!menuRuntime.overlapBackdropBound) {
@@ -182,6 +207,7 @@ function getMenuAriaLabel(isOpen) {
         }
 
         window.addEventListener('resize', refreshMenuOverlapBackdrop);
+        window.addEventListener('scroll', refreshMenuOverlapBackdrop, { passive: true });
         document.body.addEventListener('htmx:afterSettle', refreshMenuOverlapBackdrop);
       }
     }

@@ -26,7 +26,7 @@ const tagList = Array.from(tagMap.entries()).sort((a, b) => b[1].length - a[1].l
 
         <div class="disclosures-group">
           {tagList.map(([tag, tagPosts]) => (
-            <details class="disclosure" id={tag}>
+            <details class="disclosure" id={tag} open>
               <summary class="disclosure-summary">
                 <em><span class="disclosure-title">#{tag} ({tagPosts.length})</span></em>
               </summary>
@@ -51,4 +51,27 @@ const tagList = Array.from(tagMap.entries()).sort((a, b) => b[1].length - a[1].l
       </div>
     </article>
   </main>
+
+  <script is:inline>
+    (() => {
+      function highlightTargetTag() {
+        const hash = decodeURIComponent(window.location.hash.slice(1));
+        if (!hash) return;
+        const target = document.getElementById(hash);
+        if (target && target.tagName === 'DETAILS') {
+          target.open = true;
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          target.style.outline = '1px dashed currentColor';
+          target.style.outlineOffset = '4px';
+          setTimeout(() => {
+            target.style.outline = '';
+            target.style.outlineOffset = '';
+          }, 2200);
+        }
+      }
+      highlightTargetTag();
+      window.addEventListener('hashchange', highlightTargetTag);
+      document.body.addEventListener('htmx:afterSettle', highlightTargetTag);
+    })();
+  </script>
 </BaseLayout>

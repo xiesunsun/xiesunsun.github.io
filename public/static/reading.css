@@ -268,16 +268,21 @@
 @media (min-width: 640px) {
   .post-nav-grid {
     grid-template-columns: 1fr 1fr;
+    align-items: stretch;
   }
 }
 
 .post-nav-card {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
   padding: 14px 16px;
   border: 1px solid rgba(128, 128, 128, 0.25);
   text-decoration: none;
   color: var(--color-text);
   transition: border-color 0.2s, background 0.2s;
+  height: 100%;
+  box-sizing: border-box;
 }
 
 .post-nav-card:hover {
@@ -290,7 +295,8 @@
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   opacity: 0.65;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
+  flex: 0 0 auto;
 }
 
 .post-nav-title {
@@ -298,6 +304,7 @@
   font-style: italic;
   font-size: 0.95rem;
   line-height: 1.4;
+  flex: 1 1 auto;
 }
 
 .post-footer-actions {
@@ -311,25 +318,53 @@
 /* 7. Mobile Floating TOC Pill & Drawer */
 .mobile-toc-toggle-btn {
   position: fixed;
-  bottom: 2rem;
-  right: 1.5rem;
+  bottom: max(1.5rem, env(safe-area-inset-bottom, 1.5rem));
+  right: 1.25rem;
   z-index: 900;
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 14px;
+  padding: 7px 14px;
   font-family: var(--mono-font);
   font-size: 0.78rem;
-  background: var(--color-bg, #fff);
+  background: rgba(250, 249, 246, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   color: var(--color-text);
-  border: 1px solid var(--color-text);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(128, 128, 128, 0.4);
+  border-radius: 9999px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
   cursor: pointer;
+  transition: opacity 0.25s ease, transform 0.25s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.theme-night .mobile-toc-toggle-btn {
+  background: rgba(30, 30, 30, 0.88);
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.mobile-toc-toggle-btn:hover,
+.mobile-toc-toggle-btn:focus-visible {
+  opacity: 1 !important;
+  transform: none !important;
+  border-color: var(--color-text);
+}
+
+.mobile-toc-toggle-btn.is-scrolling {
+  opacity: 0.35;
+  transform: translateX(6px) scale(0.96);
 }
 
 @media (min-width: 1100px) {
   .mobile-toc-toggle-btn {
     display: none;
+  }
+}
+
+@media (max-width: 1099px) {
+  .page--post-detail .post-epilogue {
+    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
   }
 }
 

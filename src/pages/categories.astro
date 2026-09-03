@@ -26,7 +26,7 @@ const categories = Array.from(categoryMap.entries()).sort((a, b) => a[0].localeC
 
         <div class="disclosures-group">
           {categories.map(([category, catPosts]) => (
-            <details class="disclosure" open>
+            <details class="disclosure" id={category} open>
               <summary class="disclosure-summary">
                 <em><span class="disclosure-title">{category} ({catPosts.length})</span></em>
               </summary>
@@ -51,4 +51,27 @@ const categories = Array.from(categoryMap.entries()).sort((a, b) => a[0].localeC
       </div>
     </article>
   </main>
+
+  <script is:inline>
+    (() => {
+      function highlightTargetCategory() {
+        const hash = decodeURIComponent(window.location.hash.slice(1));
+        if (!hash) return;
+        const target = document.getElementById(hash);
+        if (target && target.tagName === 'DETAILS') {
+          target.open = true;
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          target.style.outline = '1px dashed currentColor';
+          target.style.outlineOffset = '4px';
+          setTimeout(() => {
+            target.style.outline = '';
+            target.style.outlineOffset = '';
+          }, 2200);
+        }
+      }
+      highlightTargetCategory();
+      window.addEventListener('hashchange', highlightTargetCategory);
+      document.body.addEventListener('htmx:afterSettle', highlightTargetCategory);
+    })();
+  </script>
 </BaseLayout>

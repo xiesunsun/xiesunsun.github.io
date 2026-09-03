@@ -678,20 +678,42 @@ body:not(.theme-night) .home-hero {
 .top-nav.has-overlap-backdrop::before {
   content: "";
   position: absolute;
-  inset: -10px -20px -12px;
-  border: 1px solid rgba(95, 95, 95, 0.75);
+  inset: -12px -20px -16px -24px;
+  border: 1px solid rgba(175, 172, 165, 0.85);
   border-radius: 4px;
   pointer-events: none;
   z-index: -1;
-  background:
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  background-color: #faf9f6;
+  background-image:
+    linear-gradient(rgba(250, 249, 246, 0.98), rgba(250, 249, 246, 0.98)),
+    url('/static/paper.png');
+  background-size: auto, 220px 220px;
+  background-repeat: repeat;
+}
+
+.theme-night .top-nav.has-overlap-backdrop::before {
+  border-color: rgba(95, 95, 95, 0.75);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  background-color: #242424;
+  background-image:
     radial-gradient(circle at 14% 18%, rgba(175, 175, 175, 0.2) 0 1px, transparent 1.8px),
     radial-gradient(circle at 72% 24%, rgba(165, 165, 165, 0.18) 0 1px, transparent 1.8px),
     radial-gradient(circle at 40% 66%, rgba(185, 185, 185, 0.16) 0 1px, transparent 1.8px),
     radial-gradient(circle at 86% 78%, rgba(170, 170, 170, 0.2) 0 1px, transparent 1.8px),
-    linear-gradient(rgba(58, 58, 58, 0.98), rgba(58, 58, 58, 0.98)),
-    url('/static/paper-dark.png') center/220px 220px;
+    linear-gradient(rgba(38, 38, 38, 0.98), rgba(38, 38, 38, 0.98)),
+    url('/static/paper-dark.png');
   background-size: 220px 220px, 220px 220px, 220px 220px, 220px 220px, auto, 220px 220px;
-  background-repeat: repeat;
+}
+
+.theme-night .top-nav.has-overlap-backdrop .nav-link,
+.theme-night .top-nav.has-overlap-backdrop .menu-trigger-toggle {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.theme-night .top-nav.has-overlap-backdrop .nav-link:hover,
+.theme-night .top-nav.has-overlap-backdrop .menu-trigger-toggle:hover {
+  color: #fff;
 }
 
 .menu-trigger {
