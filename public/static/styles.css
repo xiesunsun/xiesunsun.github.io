@@ -369,17 +369,19 @@ body.theme-transition-ready .content-page {
   }
 }
 
-body:not(.theme-night):has(.content-page) :is(.nav-link, .menu-label, #site-footer, #theme-toggle) {
+body:not(.theme-night):has(.content-page) :is(.nav-link, .menu-label, #site-footer, #theme-toggle, .site-nav-left) {
   color: var(--color-text-day);
   text-shadow: none;
 }
 
-body.theme-night:has(.content-page) :is(.nav-link, .menu-label, #site-footer, #theme-toggle) {
-  color: #fff;
+body.theme-night:has(.content-page) :is(.nav-link, .menu-label, #site-footer, #theme-toggle, .site-nav-left) {
+  color: rgba(255, 255, 255, 0.95);
   text-shadow: none;
 }
 
-html :is(.nav-link, .menu-label, #site-footer, #theme-toggle) {
+html :is(.nav-link, .menu-label, #site-footer, #theme-toggle, .site-nav-left) {
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
   transition-duration: 0.52s;
   transition-timing-function: ease;
 }
@@ -671,49 +673,50 @@ body:not(.theme-night) .home-hero {
   opacity: 1;
 }
 
-.top-nav.has-overlap-backdrop {
-  z-index: 260;
+/* Left Breadcrumb & Site Identifier */
+.site-nav-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono-font);
+  font-size: var(--text-ui);
+  line-height: var(--leading-ui);
+  text-transform: uppercase;
+  letter-spacing: 0;
+  pointer-events: auto;
+  user-select: none;
 }
 
-.top-nav.has-overlap-backdrop::before {
-  content: "";
-  position: absolute;
-  inset: -12px -20px -16px -24px;
-  border: 1px solid rgba(175, 172, 165, 0.85);
-  border-radius: 4px;
-  pointer-events: none;
-  z-index: -1;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-  background-color: #faf9f6;
-  background-image:
-    linear-gradient(rgba(250, 249, 246, 0.98), rgba(250, 249, 246, 0.98)),
-    url('/static/paper.png');
-  background-size: auto, 220px 220px;
-  background-repeat: repeat;
+.site-nav-left .brand-crumb,
+.site-nav-left .crumb-link {
+  color: inherit;
+  text-decoration: none;
+  opacity: 0.85;
+  transition: opacity 0.2s ease, color 0.2s ease;
 }
 
-.theme-night .top-nav.has-overlap-backdrop::before {
-  border-color: rgba(95, 95, 95, 0.75);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-  background-color: #242424;
-  background-image:
-    radial-gradient(circle at 14% 18%, rgba(175, 175, 175, 0.2) 0 1px, transparent 1.8px),
-    radial-gradient(circle at 72% 24%, rgba(165, 165, 165, 0.18) 0 1px, transparent 1.8px),
-    radial-gradient(circle at 40% 66%, rgba(185, 185, 185, 0.16) 0 1px, transparent 1.8px),
-    radial-gradient(circle at 86% 78%, rgba(170, 170, 170, 0.2) 0 1px, transparent 1.8px),
-    linear-gradient(rgba(38, 38, 38, 0.98), rgba(38, 38, 38, 0.98)),
-    url('/static/paper-dark.png');
-  background-size: 220px 220px, 220px 220px, 220px 220px, 220px 220px, auto, 220px 220px;
+.site-nav-left .brand-crumb:hover,
+.site-nav-left .crumb-link:hover {
+  opacity: 1;
+  text-decoration: underline;
+  text-decoration-style: dotted;
 }
 
-.theme-night .top-nav.has-overlap-backdrop .nav-link,
-.theme-night .top-nav.has-overlap-backdrop .menu-trigger-toggle {
-  color: rgba(255, 255, 255, 0.95);
+.site-nav-left .crumb-sep {
+  opacity: 0.4;
+  margin: 0 1px;
 }
 
-.theme-night .top-nav.has-overlap-backdrop .nav-link:hover,
-.theme-night .top-nav.has-overlap-backdrop .menu-trigger-toggle:hover {
-  color: #fff;
+.site-nav-left .crumb-current {
+  opacity: 0.55;
+}
+
+/* When Menu is opened, gracefully fade the reading TOC to avoid any visual collision */
+body:has(.top-nav.is-open) .reading-aside,
+body.site-menu-open .reading-aside {
+  opacity: 0.08 !important;
+  pointer-events: none !important;
+  transition: opacity 0.22s ease !important;
 }
 
 .menu-trigger {

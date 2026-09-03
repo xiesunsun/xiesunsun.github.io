@@ -90,8 +90,10 @@ function getMenuAriaLabel(isOpen) {
       menu.classList.remove('is-closing');
       if (links) links.hidden = false;
       menu.classList.add('is-open');
+      document.body.classList.add('site-menu-open');
     } else {
       menu.classList.remove('is-open');
+      document.body.classList.remove('site-menu-open');
       if (links && !links.hidden && isMobile) {
         menu.classList.add('is-closing');
         menu._closeTimer = setTimeout(function() {
@@ -793,14 +795,57 @@ function syncSceneHorizonPosition(refreshGeometry) {
   }
 }
 
+function updateHeaderBreadcrumbs() {
+  var navLeft = document.querySelector('.site-nav-left');
+  if (!navLeft) return;
+
+  var path = window.location.pathname.replace(/\/$/, '') || '/';
+  if (path === '') path = '/';
+
+  var brandHtml = '<a class="brand-crumb" href="/" aria-label="返回首页">' +
+                  '<span class="brand-crumb-name">xie\'blog</span>' +
+                  '</a>';
+
+  if (path === '/') {
+    navLeft.innerHTML = brandHtml;
+    return;
+  }
+
+  var html = brandHtml;
+  if (path.indexOf('/posts/') === 0 && path !== '/posts') {
+    html += '<span class="crumb-segment"><span class="crumb-sep">/</span><a class="crumb-link" href="/posts/">posts</a></span>' +
+            '<span class="crumb-segment"><span class="crumb-sep">/</span><span class="crumb-current">essay</span></span>';
+  } else if (path === '/posts') {
+    html += '<span class="crumb-segment"><span class="crumb-sep">/</span><span class="crumb-current">posts</span></span>';
+  } else if (path.indexOf('/categories') === 0) {
+    html += '<span class="crumb-segment"><span class="crumb-sep">/</span><span class="crumb-current">categories</span></span>';
+  } else if (path.indexOf('/tags') === 0) {
+    html += '<span class="crumb-segment"><span class="crumb-sep">/</span><span class="crumb-current">tags</span></span>';
+  } else if (path.indexOf('/about') === 0) {
+    html += '<span class="crumb-segment"><span class="crumb-sep">/</span><span class="crumb-current">about</span></span>';
+  } else {
+    var parts = path.split('/').filter(Boolean);
+    var last = parts.length > 0 ? parts[parts.length - 1] : '';
+    html += '<span class="crumb-segment"><span class="crumb-sep">/</span><span class="crumb-current">' + last + '</span></span>';
+  }
+
+  navLeft.innerHTML = html;
+}
+
 // Re-measure after HTMX replaces the page; if the camera is transitioning
 // back from the 404 scene, render() updates only the projection value per frame.
 document.body.addEventListener('htmx:afterSettle', function() {
   check404PageState();
+  updateHeaderBreadcrumbs();
+  var openMenu = document.querySelector('[data-site-menu].is-open');
+  if (openMenu) {
+    setMenuExpanded(openMenu, false);
+  }
   requestAnimationFrame(function() {
     syncSceneHorizonPosition(true);
   });
 });
+window.addEventListener('popstate', updateHeaderBreadcrumbs);
 
 function updateNightBlend(time) {
   const desired = getNightPreference() ? 1.0 : 0.0;

@@ -1,17 +1,48 @@
 ---
 import 'katex/dist/katex.min.css';
 
+interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
 interface Props {
   title?: string;
   description?: string;
   pageType?: 'home' | 'corner-logo' | '404';
+  breadcrumbs?: BreadcrumbItem[];
 }
 
 const {
   title = "xie'blog",
   description = "写字的人，在灯下。探索 AI Agent、Context Engineering 与代码工程的演进边界。",
   pageType = "corner-logo",
+  breadcrumbs,
 } = Astro.props;
+
+// Auto-derive breadcrumbs for current pathname if not explicitly passed
+const rawPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isHomePage = pageType === 'home' || rawPath === '/';
+
+let displayCrumbs: BreadcrumbItem[] = breadcrumbs || [];
+if (!breadcrumbs && !isHomePage) {
+  if (rawPath.startsWith('/posts/') && rawPath !== '/posts') {
+    displayCrumbs = [
+      { label: 'posts', href: '/posts/' },
+      { label: 'essay' }
+    ];
+  } else if (rawPath === '/posts') {
+    displayCrumbs = [{ label: 'posts' }];
+  } else if (rawPath.startsWith('/categories')) {
+    displayCrumbs = [{ label: 'categories' }];
+  } else if (rawPath.startsWith('/tags')) {
+    displayCrumbs = [{ label: 'tags' }];
+  } else if (rawPath.startsWith('/about')) {
+    displayCrumbs = [{ label: 'about' }];
+  } else if (pageType === '404' || rawPath.startsWith('/404')) {
+    displayCrumbs = [{ label: '404' }];
+  }
+}
 ---
 
 <!DOCTYPE html>
@@ -85,6 +116,24 @@ const {
   <!-- Shared Site Frame -->
   <div class="site-frame">
     <header class="site-header">
+      <!-- Left Site Identifier & Hierarchical Breadcrumbs -->
+      <nav class="site-nav-left" aria-label="层级导航">
+        <a class="brand-crumb" href="/" aria-label="返回首页">
+          <span class="brand-crumb-name">xie'blog</span>
+        </a>
+        {!isHomePage && displayCrumbs.map((crumb) => (
+          <span class="crumb-segment">
+            <span class="crumb-sep" aria-hidden="true">/</span>
+            {crumb.href ? (
+              <a class="crumb-link" href={crumb.href}>{crumb.label}</a>
+            ) : (
+              <span class="crumb-current" aria-current="page">{crumb.label}</span>
+            )}
+          </span>
+        ))}
+      </nav>
+
+      <!-- Right Top Navigation & Dropdown -->
       <nav class="top-nav" dir="ltr" data-site-menu aria-label="Primary navigation">
         <div class="menu-trigger">
           <button class="menu-trigger-toggle" type="button" aria-expanded="false" aria-controls="site-menu-links" aria-label="Open menu">
@@ -93,6 +142,7 @@ const {
         </div>
         <div class="menu-links" id="site-menu-links" hidden>
           <div class="menu-link-group">
+            <a class="nav-link" href="/">HOME</a>
             <a class="nav-link" href="/posts/">POSTS</a>
             <a class="nav-link" href="/categories/">CATEGORIES</a>
             <a class="nav-link" href="/tags/">TAGS</a>

@@ -48,6 +48,13 @@ function formatDate(d: Date) {
       <article class="content-surface reading-main" aria-label={post.data.title}>
         <h1 class="visually-hidden">{post.data.title}</h1>
         <div class="updates-scroll-content">
+          <!-- Top Return to Parent Link -->
+          <div class="post-top-nav" style="margin-bottom: 22px; font-family: var(--mono-font); font-size: var(--text-ui);">
+            <a href="/posts/" style="text-decoration: underline; text-decoration-style: dotted; color: inherit; opacity: 0.75;">
+              &lt; ALL ESSAYS
+            </a>
+          </div>
+
           <!-- RFC Email Meta Header -->
           <div class="email-meta">
             <p>
