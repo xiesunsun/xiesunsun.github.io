@@ -830,13 +830,24 @@ function updateHeaderBreadcrumbs() {
   }
 
   navLeft.innerHTML = html;
+
+  var isPostDetail = document.querySelector('.page--post-detail') !== null;
+  document.body.classList.toggle('page--post-detail-active', isPostDetail);
 }
+
+function onWindowScrollNav() {
+  var isScrolled = window.scrollY > 40;
+  document.body.classList.toggle('page-scrolled', isScrolled);
+}
+window.addEventListener('scroll', onWindowScrollNav, { passive: true });
+onWindowScrollNav();
 
 // Re-measure after HTMX replaces the page; if the camera is transitioning
 // back from the 404 scene, render() updates only the projection value per frame.
 document.body.addEventListener('htmx:afterSettle', function() {
   check404PageState();
   updateHeaderBreadcrumbs();
+  onWindowScrollNav();
   var openMenu = document.querySelector('[data-site-menu].is-open');
   if (openMenu) {
     setMenuExpanded(openMenu, false);

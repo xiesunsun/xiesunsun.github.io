@@ -407,3 +407,56 @@
   cursor: pointer;
   color: var(--color-text);
 }
+
+/* 8. Post Header In-flow Navigation (Scrolls naturally with article, never blocks text) */
+.post-header-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 22px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed rgba(128, 128, 128, 0.2);
+  font-family: var(--mono-font);
+  font-size: var(--text-ui);
+  line-height: var(--leading-ui);
+  text-transform: uppercase;
+}
+
+.post-breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.post-breadcrumbs .crumb-link,
+.post-back-action .back-link {
+  color: inherit;
+  text-decoration: none;
+  opacity: 0.8;
+  transition: opacity 0.2s ease;
+}
+
+.post-breadcrumbs .crumb-link:hover,
+.post-back-action .back-link:hover {
+  opacity: 1;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+}
+
+.post-breadcrumbs .crumb-sep {
+  opacity: 0.4;
+  margin: 0 1px;
+}
+
+.post-breadcrumbs .crumb-current {
+  opacity: 0.5;
+}
+
+/* Hide fixed top-left header on reading page to completely prevent blocking prose text */
+body:has(.page--post-detail) .site-nav-left,
+body.page--post-detail-active .site-nav-left {
+  display: none !important;
+}
+

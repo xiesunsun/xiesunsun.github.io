@@ -48,12 +48,19 @@ function formatDate(d: Date) {
       <article class="content-surface reading-main" aria-label={post.data.title}>
         <h1 class="visually-hidden">{post.data.title}</h1>
         <div class="updates-scroll-content">
-          <!-- Top Return to Parent Link -->
-          <div class="post-top-nav" style="margin-bottom: 22px; font-family: var(--mono-font); font-size: var(--text-ui);">
-            <a href="/posts/" style="text-decoration: underline; text-decoration-style: dotted; color: inherit; opacity: 0.75;">
-              &lt; ALL ESSAYS
-            </a>
-          </div>
+          <!-- Top In-flow Breadcrumbs & Return to Parent (Scrolls with article, never blocks text) -->
+          <nav class="post-header-nav" aria-label="文章层级导航">
+            <div class="post-breadcrumbs">
+              <a href="/" class="crumb-link">xie'blog</a>
+              <span class="crumb-sep">/</span>
+              <a href="/posts/" class="crumb-link">posts</a>
+              <span class="crumb-sep">/</span>
+              <span class="crumb-current">essay</span>
+            </div>
+            <div class="post-back-action">
+              <a href="/posts/" class="back-link">&lt; ALL ESSAYS</a>
+            </div>
+          </nav>
 
           <!-- RFC Email Meta Header -->
           <div class="email-meta">

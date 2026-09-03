@@ -685,6 +685,13 @@ body:not(.theme-night) .home-hero {
   letter-spacing: 0;
   pointer-events: auto;
   user-select: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+body.page-scrolled .site-nav-left {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-4px);
 }
 
 .site-nav-left .brand-crumb,
