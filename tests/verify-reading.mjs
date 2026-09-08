@@ -12,10 +12,22 @@ function load(path) {
   return cache.get(path);
 }
 let count = 0;
+let diagramCount = 0;
 for (const entry of readdirSync(join(root, 'posts'), {withFileTypes:true})) {
   if (!entry.isDirectory()) continue;
   const file = join(root, 'posts', entry.name, 'index.html');
   const all = load(file);
+  const source = readFileSync(join('src/content/posts', `${entry.name}.md`), 'utf8');
+  const expectedDiagrams = [...source.matchAll(/^```mermaid\s*$/gm)].length;
+  const diagrams = all.filter(n=>n.tagName==='img' && attr(n,'class')?.includes('article-diagram'));
+  assert.equal(diagrams.length, expectedDiagrams, `${entry.name}: Mermaid diagrams render as SVG`);
+  for (const img of diagrams) {
+    assert.match(attr(img,'src'), /^data:image\/svg\+xml,/);
+    assert.ok(attr(img,'alt'));
+    assert.ok(decodeURIComponent(attr(img,'src').split(',').slice(1).join(',')).includes('<svg'));
+  }
+  assert.ok(!all.some(n=>attr(n,'data-language') === 'mermaid' || attr(n,'class')?.includes('language-mermaid')));
+  diagramCount += diagrams.length;
   const h1 = all.filter(n => n.tagName === 'h1');
   assert.equal(h1.length, 1, `${entry.name}: exactly one title`);
   assert.equal(attr(h1[0], 'id'), 'post-title');
@@ -44,14 +56,5 @@ for (const entry of readdirSync(join(root, 'posts'), {withFileTypes:true})) {
   }
   count++;
 }
-const latest = load(join(root,'posts/2026-09-07-agent-evaluation-challenges/index.html'));
-const diagrams = latest.filter(n=>n.tagName==='img' && attr(n,'class')?.includes('article-diagram'));
-assert.equal(diagrams.length, 2, 'Both Mermaid diagrams render as SVG');
-for (const img of diagrams) {
-  assert.match(attr(img,'src'), /^data:image\/svg\+xml,/);
-  assert.ok(attr(img,'alt'));
-  assert.ok(decodeURIComponent(attr(img,'src').split(',').slice(1).join(',')).includes('<svg'));
-}
-assert.ok(!latest.some(n=>attr(n,'data-language') === 'mermaid' || attr(n,'class')?.includes('language-mermaid')));
 assert.ok(existsSync(join(root,'series/agent-evaluation/index.html')));
-console.log(`Reading checks passed: ${count} articles, unique visible titles, emphasis, links, tables, and 2 SVG diagrams.`);
+console.log(`Reading checks passed: ${count} articles, unique visible titles, emphasis, links, tables, and ${diagramCount} SVG diagrams.`);

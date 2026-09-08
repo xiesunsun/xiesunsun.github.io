@@ -1,5 +1,5 @@
 export const evaluationSeries = [
-  { title: 'Agent 到底改变了评测什么？', slug: '2026-09-07-agent-evaluation-challenges' },
+  { title: '我们要测什么，又希望从结果中知道什么？', slug: '2026-09-07-agent-evaluation-challenges' },
   { title: '终态断言与环境检验', slug: null },
   { title: '轨迹审计与信用分配', slug: null },
   { title: '可靠性与统计度量', slug: null },
