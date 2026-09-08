@@ -604,7 +604,6 @@ body.page--post-detail-active .site-nav-left {
 .home-post-title { font-style: normal; line-height: 1.5; }
 @media (max-width: 520px) {
   .page--post-detail .letter-body { font-size: 17px; line-height: 1.85; }
-  .home-hero { min-height: 32svh; padding-block: 100px 40px; }
   .home-latest-header { flex-direction: row; align-items: center; }
   .home-section-kicker { font-size: .7rem; }
   .home-view-all { font-size: .8rem; }

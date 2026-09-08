@@ -436,10 +436,8 @@ body:not(.theme-night):has(.content-page) .top-nav.has-overlap-backdrop .nav-lin
 
 .home-hero {
   position: relative;
-  min-height: clamp(260px, 44svh, 440px);
-  display: grid;
-  place-items: center;
-  padding: 100px var(--frame-inline) 48px;
+  min-height: 100vh;
+  min-height: 100dvh;
   box-sizing: border-box;
   text-align: center;
   color: rgba(255, 255, 255, 0.95);
@@ -453,8 +451,11 @@ body:not(.theme-night) .home-hero {
 }
 
 .home-hero-content {
-  position: relative;
-  width: 100%;
+  position: absolute;
+  inset-inline: var(--frame-inline);
+  /* Anchor the text's lower edge above the WebGL horizon. As translations or
+     type sizes change, the text grows upward without changing this distance. */
+  bottom: calc(var(--scene-horizon-from-bottom) + var(--hero-horizon-gap));
 }
 
 .home-hero-title,
@@ -516,7 +517,7 @@ body:not(.theme-night) .home-hero {
 .home-latest {
   position: relative;
   box-sizing: border-box;
-  padding: 32px var(--frame-inline) 140px;
+  padding: 88px var(--frame-inline) 170px;
   color: var(--color-text-day);
   background-color: rgba(250, 249, 246, 0.9);
   background-image:
@@ -1892,7 +1893,7 @@ body:not(.theme-night) .page--values .disclosure-summary::after {
   }
 
   .home-latest {
-    padding-block: 28px 120px;
+    padding-block: 68px 150px;
   }
 
   @keyframes mobileMenuPanelIn {
