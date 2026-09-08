@@ -1,6 +1,11 @@
 ---
 title: "Agent Harness 是建立在 LLM 缺陷之上的补偿"
 excerpt: "Agent Harness 的很多设计，本质上是在补偿当前 LLM 的缺陷。看一个时代的 Harness，也是在看这个时代的模型周围还需要哪些脚手架。"
+audience: "正在设计 Agent 运行时、上下文管理或工具调用链路的工程师。"
+takeaways:
+  - "很多 Harness 机制是在补偿模型对格式、上下文与长期状态的处理局限。"
+  - "上下文管理要保留原始证据、失败记录和独立探索分支，不能只做长度压缩。"
+  - "部分补偿会随模型能力迁移，但鉴权、隔离与持久化仍有独立价值。"
 date: 2026-08-31 12:00:00 +0800
 categories:
   - Essays
@@ -34,7 +39,7 @@ $$
 
 上下文工程（Context Engineering）是观察此补偿机制的典型切入点。
 
-Manus 曾总结过六条上下文工程原则：围绕 KV Cache 设计；Mask, Don't Remove；文件系统即上下文；通过 Recitation 强化显著性；保留错误尝试；以及避免被历史 Few-shot（Don't Get Few-Shotted）。将这些原则映射至 Agent Loop，每一条背后都对应着当前模型在状态感知与推理上的明确缺陷。
+[Manus 曾总结过六条上下文工程原则](https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus)：围绕 KV Cache 设计；Mask, Don't Remove；文件系统即上下文；通过 Recitation 强化显著性；保留错误尝试；以及避免被历史 Few-shot（Don't Get Few-Shotted）。将这些原则映射至 Agent Loop，每一条背后都对应着当前模型在状态感知与推理上的明确缺陷。
 
 ---
 
@@ -69,7 +74,7 @@ Context 对模型而言不仅是语义输入，更是物理计算实体。
 
 在实际执行中，随着搜索结果、终端流水、代码片段与工具返回不断注入，会话初始定义的用户目标、全局约束与验收条件会逐步被挤压至上下文的中段位置。
 
-尽管文本物理存在，但模型对其中细节的注意力权重与利用效率会出现非线性衰减。这一现象在学术界被称为“Lost in the Middle”。
+尽管文本物理存在，但模型对其中细节的注意力权重与利用效率会出现非线性衰减。这一现象在学术界被称为[“Lost in the Middle”](https://arxiv.org/abs/2307.03172)。
 
 $$
 \text{Information exists}
@@ -79,7 +84,7 @@ $$
 
 Manus 提出的 **Recitation（朗诵/重述）** 原则正是用于弥补注意力衰减：系统维护独立的 `todo.md`，并在工作流中强制 Agent 周期性地读取并重写该文件。虽然任务清单已存在于历史上下文中，但周期性的显式读写操作能够强制将当前阶段目标、剩余任务与核心约束重新拉回模型的近端生成窗口。
 
-Anthropic 在构建长期运行 Agent 时提出了类似建议：维持持久化的项目规范文件（如 `CLAUDE.md`），并通过结构化压缩（Compaction）、工作备忘与子任务委派，避免关键状态在冗长历史中被冲淡。
+[Anthropic 在构建长期运行 Agent 时](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)提出了类似建议：维持持久化的项目规范文件（如 `CLAUDE.md`），并通过结构化压缩（Compaction）、工作备忘与子任务委派，避免关键状态在冗长历史中被冲淡。
 
 Codex 则在 API 层内化了上下文压缩逻辑：早期用户通过手动执行 `/compact` 调用模型生成历史摘要；如今其 Responses API 提供了原生的 `/responses/compact` 端点，返回包含 `compaction` 标识的紧凑项，供后续继续任务。
 
@@ -222,3 +227,10 @@ $$
 沙箱隔离、细粒度鉴权、持久化审计、物理文件系统读写以及外部副作用中介等机制，属于计算机系统架构与安全边界的固有层级，其存在独立于模型本身的推理水平。
 
 看一个时代的 Agent Harness，核心是观察该阶段模型能力的短板分布。围绕模型搭建的外围机制，精准映射了当前概率推理系统在确定性计算环境中所依赖的约束与补偿。
+
+
+## 参考资料
+
+- [Manus：Context Engineering for AI Agents](https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus) — 本文讨论的六条上下文工程原则。
+- [Lost in the Middle](https://arxiv.org/abs/2307.03172) — 长上下文中的信息位置与模型表现。
+- [Anthropic：Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) — 长期任务的进度记录与工作衔接。

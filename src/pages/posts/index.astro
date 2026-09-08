@@ -1,53 +1,26 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
-
-const posts = await getCollection('posts');
-posts.sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
-
-function formatDate(d: Date) {
-  const year = d.getFullYear();
-  const month = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
-}
+import { readingStats, topics } from '../../lib/posts';
+const posts = (await getCollection('posts')).sort((a, b) => +b.data.date - +a.data.date);
 ---
-
 <BaseLayout title="文章归档 | xie'blog" pageType="corner-logo">
   <main class="content-page page--posts">
-    <article class="content-surface" aria-label="sunxie's technical essays">
-      <div class="letter-body">
-        <h1 class="visually-hidden">文章归档</h1>
-        
-        <p style="font-family: var(--mono-font); font-size: var(--text-ui); opacity: 0.85; margin-bottom: 20px; letter-spacing: 0.05em;">
-          // ESSAYS & RESEARCH NOTES ({posts.length})
-        </p>
-
-        <ul class="posts-list">
-          {posts.map((post) => (
-            <li>
-              <a href={`/posts/${post.id}/`}>
-                <time class="post-date" datetime={post.data.date.toISOString()}>
-                  {formatDate(post.data.date)}
-                </time>
-                <span class="post-name">{post.data.title}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        <div style="margin-top: 36px; display: flex; gap: 20px; font-family: var(--mono-font); font-size: var(--text-ui);">
-          <a href="/categories/" style="text-decoration: underline; text-decoration-style: dotted;">
-            [ CATEGORIES ]
-          </a>
-          <a href="/tags/" style="text-decoration: underline; text-decoration-style: dotted;">
-            [ TAGS ]
-          </a>
-          <a href="/posts/feed.atom" style="text-decoration: underline; text-decoration-style: dotted;">
-            [ RSS/ATOM ]
-          </a>
-        </div>
-      </div>
+    <article class="content-surface archive-page">
+      <header class="archive-header"><p class="series-eyebrow">ESSAYS & RESEARCH NOTES · {posts.length}</p><h1>文章</h1></header>
+      <nav class="topic-filters" aria-label="按主题浏览">
+        <a href="/posts/" data-topic="all" aria-current="true">全部</a>
+        {topics.map(topic => <a href={`#${topic.id}`} data-topic={topic.id}>{topic.title}</a>)}
+      </nav>
+      <a class="archive-series" href="/series/agent-evaluation/">Agent 评测工程 · 系列目录 →</a>
+      <ol class="archive-posts">
+        {posts.map(post => <li data-topics={topics.filter(t => t.tags.some(tag => post.data.tags.includes(tag))).map(t => t.id).join(' ')}>
+          <p class="archive-meta"><time datetime={post.data.date.toISOString()}>{post.data.date.toISOString().slice(0,10)}</time><span>约 {readingStats(post.body || '').readingMinutes} 分钟</span></p>
+          <h2><a href={`/posts/${post.id}/`}>{post.data.title}</a></h2>
+          {post.data.excerpt && <p class="archive-excerpt">{post.data.excerpt}</p>}
+        </li>)}
+      </ol>
+      <footer class="archive-footer"><a href="/tags/">全部标签</a><a href="/posts/feed.atom">订阅 RSS/ATOM</a></footer>
     </article>
   </main>
 </BaseLayout>

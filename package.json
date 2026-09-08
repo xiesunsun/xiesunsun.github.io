@@ -10,7 +10,8 @@
     "stop": "pm2 stop scripts/ecosystem.config.cjs",
     "restart": "pm2 restart scripts/ecosystem.config.cjs",
     "deploy": "./scripts/deploy.sh",
-    "test:sop": "node tests/verify-agent-sop.js"
+    "test:sop": "node tests/verify-agent-sop.js",
+    "test:reading": "node tests/verify-reading.mjs"
   },
   "dependencies": {
     "astro": "^5.4.2",
@@ -19,7 +20,9 @@
     "remark-math": "^6.0.0"
   },
   "devDependencies": {
+    "parse5": "^8.0.1",
     "playwright": "^1.50.0",
-    "pm2": "^5.4.3"
+    "pm2": "^5.4.3",
+    "rehype-mermaid": "^3.0.0"
   }
 }

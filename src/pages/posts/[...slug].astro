@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection, render } from 'astro:content';
+import { readingStats } from '../../lib/posts';
+import { evaluationSeries } from '../../lib/series';
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts');
@@ -22,13 +24,18 @@ const { Content, headings } = await render(post);
 // Filter headings for TOC (h2 and h3)
 const toc = headings.filter(h => h.depth === 2 || h.depth === 3);
 
-// Word count and reading time calculation
-const rawBody = post.body || '';
-const chineseChars = (rawBody.match(/[\u4e00-\u9fa5]/g) || []).length;
-const englishWords = (rawBody.match(/[a-zA-Z0-9_-]+/g) || []).length;
-const totalWords = chineseChars + englishWords;
-const wordCountDisplay = totalWords > 1000 ? `${(totalWords / 1000).toFixed(1)}k 字` : `${totalWords} 字`;
-const readingMinutes = Math.max(1, Math.ceil(totalWords / 350));
+const { wordCountDisplay, readingMinutes } = readingStats(post.body || '');
+const isEvaluation = post.data.series === 'agent-evaluation';
+const seriesIndex = evaluationSeries.findIndex(item => item.slug === post.id);
+const nextInSeries = evaluationSeries[seriesIndex + 1];
+const relatedPosts = (await getCollection('posts')).filter(p => p.id !== post.id)
+  .map(p => ({ post: p, score: p.data.tags.filter(t => post.data.tags.includes(t)).length }))
+  .filter(p => p.score > 0).sort((a, b) => b.score - a.score || +b.post.data.date - +a.post.data.date).slice(0, 2);
+let parentSlug = '';
+const tocEntries = toc.map(h => {
+  if (h.depth === 2) parentSlug = h.slug;
+  return { ...h, parentSlug };
+});
 
 function formatDate(d: Date) {
   const options: Intl.DateTimeFormatOptions = { 
@@ -45,8 +52,7 @@ function formatDate(d: Date) {
   <main class="content-page page--posts page--post-detail">
     <div class="reading-layout">
       <!-- Main Content Article Surface -->
-      <article class="content-surface reading-main" aria-label={post.data.title}>
-        <h1 class="visually-hidden">{post.data.title}</h1>
+      <article class="content-surface reading-main" aria-labelledby="post-title" id="article-top">
         <div class="updates-scroll-content">
           <!-- Top In-flow Breadcrumbs & Return to Parent (Scrolls with article, never blocks text) -->
           <nav class="post-header-nav" aria-label="文章层级导航">
@@ -62,41 +68,18 @@ function formatDate(d: Date) {
             </div>
           </nav>
 
-          <!-- RFC Email Meta Header -->
-          <div class="email-meta">
-            <p>
-              <span class="email-meta-key">Date:</span>
-              <time class="email-meta-value" datetime={post.data.date.toISOString()}>
-                {formatDate(post.data.date)}
-              </time>
-            </p>
-            <p>
-              <span class="email-meta-key">From:</span>
-              <span class="email-meta-value">sunxie &lt;<a href="mailto:ssunxie@163.com">ssunxie@163.com</a>&gt;</span>
-            </p>
-            <p>
-              <span class="email-meta-key">To:</span>
-              <span class="email-meta-value">Fellow Engineers &amp; Agents</span>
-            </p>
-            <p>
-              <span class="email-meta-key">Subject:</span>
-              <span class="email-meta-value" style="font-weight: 600;">{post.data.title}</span>
-            </p>
-            <p>
-              <span class="email-meta-key">Stats:</span>
-              <span class="email-meta-value">{wordCountDisplay} · 约 {readingMinutes} 分钟阅读</span>
-            </p>
-            {post.data.tags && post.data.tags.length > 0 && (
-              <p>
-                <span class="email-meta-key">Tags:</span>
-                <span class="email-meta-value">
-                  {post.data.tags.map((t: string) => (
-                    <a href={`/tags/#${t}`} style="margin-right: 8px; text-decoration: underline; text-decoration-style: dotted;">#{t}</a>
-                  ))}
-                </span>
-              </p>
-            )}
-          </div>
+          <header class="post-heading">
+            {isEvaluation && <a class="series-eyebrow" href="/series/agent-evaluation/">Agent 评测工程 · {String(seriesIndex + 1).padStart(2, '0')}</a>}
+            <h1 id="post-title">{post.data.title}</h1>
+            <p class="post-meta-line"><span>sunxie</span><span aria-hidden="true">·</span><time datetime={post.data.date.toISOString()}>{post.data.date.toISOString().slice(0, 10)}</time><span aria-hidden="true">·</span><span>{wordCountDisplay} · 约 {readingMinutes} 分钟</span></p>
+            <div class="post-tags">{post.data.tags.map((t: string) => <a href={`/tags/#${encodeURIComponent(t)}`}>#{t}</a>)}</div>
+            {post.data.excerpt && <p class="post-deck">{post.data.excerpt}</p>}
+            {post.data.takeaways.length > 0 && <section class="post-summary" aria-label="阅读导览">
+              {post.data.audience && <p class="post-audience">适合阅读：{post.data.audience}</p>}
+              <p class="summary-label">读完可以带走</p>
+              <ul>{post.data.takeaways.map((item: string) => <li>{item}</li>)}</ul>
+            </section>}
+          </header>
 
           <!-- Main Article Body -->
           <div class="letter-body">
@@ -109,6 +92,15 @@ function formatDate(d: Date) {
               — 写字的人，在灯下 · sunxie
             </p>
 
+            {isEvaluation && <section class="related-reading" aria-label="系列阅读">
+              <h2>继续读这个系列</h2>
+              <a href="/series/agent-evaluation/">查看 Agent 评测工程系列目录 →</a>
+              <p>{nextInSeries && (nextInSeries.slug ? <a href={`/posts/${nextInSeries.slug}/`}>下一篇：{nextInSeries.title}</a> : <>下一篇：{nextInSeries.title} · 计划中</>)}</p>
+            </section>}
+            {relatedPosts.length > 0 && <section class="related-reading" aria-label="相关阅读">
+              <h2>沿着这个问题继续读</h2>
+              <ul>{relatedPosts.map(({post: related}) => <li><a href={`/posts/${related.id}/`}>{related.data.title}</a></li>)}</ul>
+            </section>}
             <!-- Previous / Next Post Grid -->
             <div class="post-nav-grid">
               {prevPost ? (
@@ -141,7 +133,7 @@ function formatDate(d: Date) {
               <a href="/posts/" style="text-decoration: underline; text-decoration-style: dotted;">
                 &lt; ALL ESSAYS
               </a>
-              <a href="#reading-progress" style="text-decoration: underline; text-decoration-style: dotted;">
+              <a href="#article-top" style="text-decoration: underline; text-decoration-style: dotted;">
                 ^ TOP
               </a>
             </div>
@@ -152,15 +144,15 @@ function formatDate(d: Date) {
       <!-- Desktop Floating Sticky TOC with Apple-style Rail -->
       {toc.length > 0 && (
         <aside class="reading-aside" aria-label="文章目录">
-          <div class="toc-heading">// CONTENTS</div>
+          <div class="toc-heading">目录</div>
           <div class="toc-container">
             <div class="toc-rail" aria-hidden="true"></div>
             <div class="toc-indicator" aria-hidden="true"></div>
             <ul class="toc-list">
-              {toc.map((h) => (
-                <li class={`toc-item toc-item--depth-${h.depth}`}>
+              {tocEntries.map((h) => (
+                <li data-parent={h.parentSlug} class={`toc-item toc-item--depth-${h.depth}`}>
                   <a class="toc-link" href={`#${h.slug}`}>
-                    {h.text}
+                    {h.text.replace(/（[^）]*[A-Za-z][^）]*）/g, '')}
                   </a>
                 </li>
               ))}
@@ -171,26 +163,26 @@ function formatDate(d: Date) {
     </div>
 
     <!-- Fullscreen Image Zoom Lightbox Overlay -->
-    <div id="image-zoom-overlay" class="image-zoom-overlay" aria-hidden="true" role="dialog" aria-label="图片放大预览"></div>
+    <dialog id="image-zoom-overlay" class="image-zoom-overlay" aria-label="图片放大预览"><button type="button" class="zoom-close" aria-label="关闭图片预览">关闭 ×</button><div class="zoom-viewport"></div></dialog>
 
     <!-- Mobile Floating TOC Pill Button & Drawer -->
     {toc.length > 0 && (
       <>
-        <button id="mobile-toc-toggle" class="mobile-toc-toggle-btn" type="button" aria-label="查看目录">
+        <button id="mobile-toc-toggle" class="mobile-toc-toggle-btn" type="button" aria-label="查看目录" aria-expanded="false" aria-controls="mobile-toc-drawer">
           <span>✶</span>
-          <span>CONTENTS</span>
+          <span>目录</span>
         </button>
 
-        <div id="mobile-toc-drawer" class="mobile-toc-drawer" aria-label="移动端目录抽屉">
+        <div id="mobile-toc-drawer" class="mobile-toc-drawer" hidden inert aria-label="移动端目录抽屉">
           <div class="mobile-toc-header">
-            <span>// TABLE OF CONTENTS</span>
-            <button id="mobile-toc-close" class="mobile-toc-close-btn" type="button">[ CLOSE X ]</button>
+            <span>文章目录</span>
+            <button id="mobile-toc-close" class="mobile-toc-close-btn" type="button">关闭 ×</button>
           </div>
           <ul class="toc-list">
-            {toc.map((h) => (
-              <li class={`toc-item toc-item--depth-${h.depth}`} style="margin-bottom: 8px;">
+            {tocEntries.map((h) => (
+              <li data-parent={h.parentSlug} class={`toc-item toc-item--depth-${h.depth}`} style="margin-bottom: 8px;">
                 <a class="toc-link mobile-toc-link" href={`#${h.slug}`}>
-                  {h.text}
+                  {h.text.replace(/（[^）]*[A-Za-z][^）]*）/g, '')}
                 </a>
               </li>
             ))}

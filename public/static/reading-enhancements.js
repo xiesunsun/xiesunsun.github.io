@@ -48,7 +48,23 @@
       try { clean(); } catch (_) {}
     }
 
-    const article = document.querySelector('article.content-surface');
+    const filters = document.querySelectorAll('[data-topic]');
+    if (filters.length) {
+      function filterPosts() {
+        const topic = location.hash.slice(1);
+        const selected = [...filters].some(link => link.dataset.topic === topic) ? topic : 'all';
+        filters.forEach(link => link.setAttribute('aria-current', String(link.dataset.topic === selected)));
+        document.querySelectorAll('.archive-posts > li').forEach(item => {
+          item.hidden = selected !== 'all' && !item.dataset.topics.split(' ').includes(selected);
+        });
+      }
+      filterPosts();
+      window.addEventListener('hashchange', filterPosts);
+      activeCleanups.push(() => window.removeEventListener('hashchange', filterPosts));
+    }
+    const progress = document.getElementById('reading-progress');
+    if (progress) progress.style.width = '0%';
+    const article = document.querySelector('.reading-main');
     if (!article) return;
 
     // 1. Reading Progress Bar
@@ -98,11 +114,21 @@
         if (currentHeading) {
           const id = currentHeading.getAttribute('id');
           let activeDesktopLink = null;
+          let parent = currentHeading;
+          for (const heading of headings) {
+            if (heading.tagName === 'H2') parent = heading;
+            if (heading === currentHeading) break;
+          }
+          document.querySelectorAll('.toc-item--depth-3').forEach(item => {
+            item.classList.toggle('is-current-section', item.dataset.parent === parent.id);
+          });
 
           tocLinks.forEach(link => {
             const href = link.getAttribute('href');
             const isActive = href === `#${id}`;
             link.classList.toggle('active', isActive);
+            if (isActive) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
 
             if (isActive && !link.classList.contains('mobile-toc-link')) {
               activeDesktopLink = link;
@@ -111,7 +137,7 @@
                 const asideRect = tocAside.getBoundingClientRect();
                 const linkRect = link.getBoundingClientRect();
                 if (linkRect.top < asideRect.top || linkRect.bottom > asideRect.bottom) {
-                  link.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+                  tocAside.scrollTop += linkRect.top - asideRect.top - tocAside.clientHeight / 2;
                 }
               }
             }
@@ -191,7 +217,7 @@
       header.className = 'code-block-header';
 
       const code = pre.querySelector('code');
-      let lang = 'CODE';
+      let lang = (pre.dataset.language || 'CODE').toUpperCase();
       if (code && code.className) {
         const match = code.className.match(/language-([a-zA-Z0-9_-]+)/);
         if (match) lang = match[1].toUpperCase();
@@ -245,40 +271,34 @@
       }, { passive: true });
     });
 
-    // 5. Native Click-to-Zoom Lightbox for Prose Images
+    // Image dialogs use native focus containment and restore focus on close.
     const zoomOverlay = document.getElementById('image-zoom-overlay');
     const proseImages = document.querySelectorAll('.letter-body img');
-
-    if (zoomOverlay && proseImages.length > 0) {
-      function closeZoom() {
-        zoomOverlay.classList.remove('active');
-        setTimeout(() => {
-          zoomOverlay.innerHTML = '';
-        }, 260);
-      }
-
-      proseImages.forEach((img) => {
-        img.addEventListener('click', (e) => {
-          e.stopPropagation();
-          zoomOverlay.innerHTML = `<img src="${img.src}" alt="${img.alt || '放大图示'}" />`;
-          requestAnimationFrame(() => {
-            zoomOverlay.classList.add('active');
-          });
+    if (zoomOverlay) {
+      const close = zoomOverlay.querySelector('button');
+      const viewport = zoomOverlay.querySelector('.zoom-viewport');
+      close.addEventListener('click', () => zoomOverlay.close());
+      zoomOverlay.addEventListener('click', event => {
+        if (event.target === zoomOverlay) zoomOverlay.close();
+      });
+      proseImages.forEach(img => {
+        img.tabIndex = 0;
+        img.setAttribute('role', 'button');
+        img.setAttribute('aria-label', `放大：${img.alt || '文章图片'}`);
+        const open = () => {
+          const enlarged = document.createElement('img');
+          enlarged.src = img.currentSrc || img.src;
+          enlarged.alt = img.alt || '文章图片';
+          enlarged.className = img.classList.contains('article-diagram') ? 'zoom-diagram' : '';
+          viewport.replaceChildren(enlarged);
+          zoomOverlay.showModal();
+        };
+        img.addEventListener('click', open);
+        img.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); open(); }
         });
       });
-
-      zoomOverlay.addEventListener('click', closeZoom);
-      window.addEventListener('scroll', () => {
-        if (zoomOverlay.classList.contains('active')) closeZoom();
-      }, { passive: true });
-
-      function onZoomKeyDown(e) {
-        if (e.key === 'Escape' && zoomOverlay.classList.contains('active')) {
-          closeZoom();
-        }
-      }
-      document.addEventListener('keydown', onZoomKeyDown);
-      activeCleanups.push(() => document.removeEventListener('keydown', onZoomKeyDown));
+      activeCleanups.push(() => { if (zoomOverlay.open) zoomOverlay.close(); });
     }
 
     // 6. Mobile TOC Drawer & Scroll Auto-Fade
@@ -288,8 +308,21 @@
     const mobileTocLinks = document.querySelectorAll('.mobile-toc-link');
 
     if (mobileTocToggle && mobileTocDrawer) {
-      const toggleDrawer = () => mobileTocDrawer.classList.toggle('open');
-      const closeDrawer = () => mobileTocDrawer.classList.remove('open');
+      const closeDrawer = () => {
+        mobileTocDrawer.classList.remove('open');
+        mobileTocDrawer.hidden = true;
+        mobileTocDrawer.inert = true;
+        mobileTocToggle.setAttribute('aria-expanded', 'false');
+        mobileTocToggle.focus({preventScroll: true});
+      };
+      const toggleDrawer = () => {
+        if (!mobileTocDrawer.hidden) { closeDrawer(); return; }
+        mobileTocDrawer.hidden = false;
+        mobileTocDrawer.inert = false;
+        mobileTocDrawer.classList.add('open');
+        mobileTocToggle.setAttribute('aria-expanded', 'true');
+        mobileTocClose?.focus({preventScroll: true});
+      };
 
       mobileTocToggle.addEventListener('click', toggleDrawer);
       if (mobileTocClose) mobileTocClose.addEventListener('click', closeDrawer);
@@ -322,7 +355,7 @@
       }
 
       window.addEventListener('scroll', onScrollMobileToc, { passive: true });
-      activeCleanups.push(() => window.removeEventListener('scroll', onScrollMobileToc));
+      activeCleanups.push(() => { window.removeEventListener('scroll', onScrollMobileToc); clearTimeout(scrollFadeTimer); });
     }
   }
 

@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { evaluationSeries } from '../../lib/series';
+---
+<BaseLayout title="Agent 评测工程系列 | xie'blog" breadcrumbs={[{label:'posts',href:'/posts/'},{label:'series'}]}>
+  <main class="content-page page--posts"><article class="content-surface series-page">
+    <a href="/posts/">← 全部文章</a>
+    <h1>Agent 评测工程</h1>
+    <p>从系统边界出发，逐步讨论终态检验、轨迹审计、统计可靠性与生产准入。</p>
+    <ol class="series-list">{evaluationSeries.map((item, index) => <li>
+      <span class="series-number">{String(index + 1).padStart(2, '0')}</span>
+      {item.slug ? <a href={`/posts/${item.slug}/`}>{item.title}</a> : <span>{item.title}</span>}
+      <span class="series-status">{item.slug ? '已发布' : '计划中'}</span>
+    </li>)}</ol>
+  </article></main>
+</BaseLayout>

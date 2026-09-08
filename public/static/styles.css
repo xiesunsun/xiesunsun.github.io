@@ -1,5 +1,5 @@
 /* Prose typography for rendered markdown (Tailwind Typography port). */
-@import url('/static/prose.css');
+
 
 /* ==========================================================================
    Z-INDEX LAYERS
@@ -436,8 +436,10 @@ body:not(.theme-night):has(.content-page) .top-nav.has-overlap-backdrop .nav-lin
 
 .home-hero {
   position: relative;
-  min-height: 100vh;
-  min-height: 100dvh;
+  min-height: clamp(260px, 44svh, 440px);
+  display: grid;
+  place-items: center;
+  padding: 100px var(--frame-inline) 48px;
   box-sizing: border-box;
   text-align: center;
   color: rgba(255, 255, 255, 0.95);
@@ -451,11 +453,8 @@ body:not(.theme-night) .home-hero {
 }
 
 .home-hero-content {
-  position: absolute;
-  inset-inline: var(--frame-inline);
-  /* Anchor the text's lower edge above the WebGL horizon. As translations or
-     type sizes change, the text grows upward without changing this distance. */
-  bottom: calc(var(--scene-horizon-from-bottom) + var(--hero-horizon-gap));
+  position: relative;
+  width: 100%;
 }
 
 .home-hero-title,
@@ -517,7 +516,7 @@ body:not(.theme-night) .home-hero {
 .home-latest {
   position: relative;
   box-sizing: border-box;
-  padding: 88px var(--frame-inline) 170px;
+  padding: 32px var(--frame-inline) 140px;
   color: var(--color-text-day);
   background-color: rgba(250, 249, 246, 0.9);
   background-image:
@@ -633,7 +632,7 @@ body:not(.theme-night) .home-hero {
   font-family: var(--serif-font);
   font-size: clamp(1.25rem, 1.05rem + 0.45vw, 1.6rem);
   line-height: 1.2;
-  font-style: italic;
+  font-style: normal;
 }
 
 .home-post-excerpt {
@@ -985,25 +984,6 @@ body:has(.home-page) #site-footer {
 .email-meta a:hover,
 .theme-night .email-meta a:hover {
   color: #fff;
-}
-
-.email-meta + .letter-body {
-  font-family: var(--serif-font);
-  font-size: var(--text-reading);
-  line-height: var(--leading-body);
-  font-weight: 400;
-}
-
-.email-meta + .letter-body em,
-.email-meta + .letter-body i {
-  font-style: italic;
-  font-weight: 400;
-}
-
-.email-meta + .letter-body strong,
-.email-meta + .letter-body b,
-.email-meta + .letter-body a {
-  font-weight: 700;
 }
 
 /* These letter defaults live in :where() so they carry zero specificity and
@@ -1912,7 +1892,7 @@ body:not(.theme-night) .page--values .disclosure-summary::after {
   }
 
   .home-latest {
-    padding-block: 68px 150px;
+    padding-block: 28px 120px;
   }
 
   @keyframes mobileMenuPanelIn {
